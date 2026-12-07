@@ -60,8 +60,12 @@ PanelWindow {
         }
 
         TapHandler {
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onTapped: console.log("hi")
+            acceptedButtons: Qt.RightButton
+            onTapped: contextMenu.menu.openMenu()
+        }
+
+        ContextMenuHandler {
+            id: contextMenu
         }
     }
 }

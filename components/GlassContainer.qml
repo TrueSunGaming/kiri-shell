@@ -9,6 +9,7 @@ GlassRectangle {
     property real padding: Sizing.sizeM
     property bool open: true
     property real animProgress: open ? 1 : 0
+    property alias morph: morphAnim
     readonly property bool hovered: hover.hovered
 
     Behavior on animProgress {
@@ -30,6 +31,7 @@ GlassRectangle {
     }
 
     transform: MorphAnimation {
+        id: morphAnim
         item: root
         animProgress: root.animProgress
     }
