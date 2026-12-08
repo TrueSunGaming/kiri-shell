@@ -74,6 +74,9 @@ stdenv.mkDerivation {
     makeWrapper ${quickshell}/bin/qs "$out/bin/kiri-ipc" \
       --add-flags "-p $out/share/kiri-shell ipc"
 
+    makeWrapper ${quickshell}/bin/qs "$out/bin/kiri-launcher" \
+      --add-flags "-p $out/share/kiri-shell ipc call launcher open"
+
     runHook postInstall
   '';
 
