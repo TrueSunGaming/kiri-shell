@@ -54,7 +54,7 @@ stdenv.mkDerivation {
 
     mkdir -p "$out/share/kiri-shell" "$out/lib/qt-6/qml" "$out/bin"
 
-    cp -r shell.qml assets components data modules scripts services util shaders "$out/share/kiri-shell/"
+    cp -r shell.qml assets components data external modules scripts services util shaders "$out/share/kiri-shell/"
 
     mkdir -p "$out/lib/qt-6/qml/KiriPlugin"
 
