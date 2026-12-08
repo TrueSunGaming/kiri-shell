@@ -57,10 +57,15 @@ stdenv.mkDerivation {
     cp -r shell.qml assets components data modules scripts services util shaders "$out/share/kiri-shell/"
 
     mkdir -p "$out/lib/qt-6/qml/KiriPlugin"
+
     cp plugin/build/KiriPlugin/KiriPlugin/qmldir \
-      plugin/build/KiriPlugin/KiriPlugin/*.so \
       plugin/build/KiriPlugin/KiriPlugin/*.qmltypes \
+      plugin/build/KiriPlugin/KiriPlugin/libKiriQsPluginplugin.so \
       "$out/lib/qt-6/qml/KiriPlugin/"
+
+    install -Dm755 \
+      "$(find plugin/build -type f -name 'libKiriQsPlugin.so' | head -1)" \
+      "$out/lib/libKiriQsPlugin.so"
 
     makeWrapper ${quickshell}/bin/qs "$out/bin/kiri-shell" \
       --add-flags "-p $out/share/kiri-shell" \
@@ -70,6 +75,10 @@ stdenv.mkDerivation {
       --add-flags "-p $out/share/kiri-shell ipc"
 
     runHook postInstall
+  '';
+
+  preFixup = ''
+    patchelf --add-rpath "$out/lib" "$out/lib/qt-6/qml/KiriPlugin/libKiriQsPluginplugin.so"
   '';
 
   meta = {
