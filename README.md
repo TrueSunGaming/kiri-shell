@@ -26,6 +26,7 @@ A frosted glass-themed utilitarian desktop shell built for Hyprland.
 * CMake 3.16
 * Just
 
+Install command (Arch):
 ```sh
 sudo pacman -S hyprland qt6-base qt6-declarative qt6-svg qt6-wayland qt6-shadertools quickshell cmake just
 ```
@@ -48,6 +49,7 @@ hl.bind("SUPER + R", hl.dsp.exec_cmd("/path/to/kiri/ipc.sh launcher open"))
 ```
 
 ## Configuration
-Kiri Shell can be configured by editing `$CONFIG_DIR/kiri-shell/config.json`. It is generated with default values when the shell is running if it is missing.
+Kiri Shell can be configured by editing `~/.config/kiri-shell/config.json`. It is generated with default values when the shell is running if it is missing.
+You can override the config folder by setting the environment variable `CONFIG_DIR`.
 
 The config folder can be opened by running `>Settings Folder` in the app launcher.
