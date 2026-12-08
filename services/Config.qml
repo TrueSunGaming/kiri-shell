@@ -11,7 +11,7 @@ Singleton {
 
     readonly property string configFolderName: "kiri-shell"
     readonly property string configParentFolder: Quickshell.env("XDG_CONFIG_HOME") || StandardPaths.writableLocation(StandardPaths.ConfigLocation)
-    readonly property string configDir: `${configParentFolder}/${configFolderName}`
+    readonly property string configDir: Quickshell.env("CONFIG_DIR") || `${configParentFolder}/${configFolderName}`
 
     readonly property Component jsonGridItemComponent: Qt.createComponent("../util/JsonGridItem.qml")
 
