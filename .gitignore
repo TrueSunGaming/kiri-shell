@@ -1,3 +1,4 @@
 *.qsb
 plugin/build
 plugin/.cache
+result
