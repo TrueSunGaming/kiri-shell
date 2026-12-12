@@ -33,7 +33,7 @@ PanelWindow {
         left: true
         right: true
     }
-    WlrLayershell.layer: WlrLayer.Background
+    WlrLayershell.layer: WlrLayer.Bottom
 
     color: "transparent"
     surfaceFormat.opaque: false
