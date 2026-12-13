@@ -3,6 +3,8 @@ qt_add_qml_module(KiriQsPlugin
     SOURCES
         hello.hpp
         hello.cpp
+        OklchColor.cpp
+        OklchColor.hpp
 )
 
-target_link_libraries(KiriQsPlugin PRIVATE Qt6::Core Qt6::Qml)
+target_link_libraries(KiriQsPlugin PRIVATE Qt6::Core Qt6::Gui Qt6::Qml)
