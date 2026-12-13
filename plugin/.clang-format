@@ -1,2 +1,8 @@
-BasedOnStyle: LLVM
+BasedOnStyle: Google
 IndentWidth: 4
+ColumnLimit: 0
+UseTab: Never
+SortIncludes: CaseInsensitive
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AccessModifierOffset: -4
+PointerAlignment: Right

@@ -10,12 +10,13 @@ Scope {
         const roundedSeconds = Math.round(totalSeconds);
         const hours = Math.floor(roundedSeconds / 3600);
         const minutes = Math.floor(roundedSeconds % 3600 / 60);
-        const seconds = roundedSeconds % 60
+        const seconds = roundedSeconds % 60;
 
         const paddedMin = minutes.toString().padStart(2, "0");
         const paddedSec = seconds.toString().padStart(2, "0");
 
-        if (hours > 0) return `${hours}:${paddedMin}:${paddedSec}`;
+        if (hours > 0)
+            return `${hours}:${paddedMin}:${paddedSec}`;
         return `${minutes}:${paddedSec}`;
     }
 
@@ -37,18 +38,21 @@ Scope {
     readonly property bool playing: player?.isPlaying ?? false
     readonly property bool canTogglePlaying: player ? (playing ? player.canPause : player.canPlay) : false
     function togglePlaying(): void {
-        if (!canTogglePlaying) return;
+        if (!canTogglePlaying)
+            return;
         player.isPlaying = !player.isPlaying;
     }
 
     readonly property bool canGoPrevious: player?.canGoPrevious ?? false
     function previous(): void {
-        if (canGoPrevious) player.previous();
+        if (canGoPrevious)
+            player.previous();
     }
 
     readonly property bool canGoNext: player?.canGoNext ?? false
     function next(): void {
-        if (canGoNext) player.next();
+        if (canGoNext)
+            player.next();
     }
 
     FrameAnimation {

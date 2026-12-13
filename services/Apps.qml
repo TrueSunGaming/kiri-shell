@@ -19,14 +19,16 @@ Singleton {
     }
 
     function heuristicLookup(name: string): DesktopEntry {
-        if (!name) return null;
+        if (!name)
+            return null;
 
         void desktopWatcher.bindToggle;
 
         const heuristicResult = DesktopEntries.heuristicLookup(name);
-        if (heuristicResult) return heuristicResult;
+        if (heuristicResult)
+            return heuristicResult;
 
-        return DesktopEntries.applications.values.find((entry) => entry.id.toLowerCase().includes(name.toLowerCase()));
+        return DesktopEntries.applications.values.find(entry => entry.id.toLowerCase().includes(name.toLowerCase()));
     }
 
     function getAppIconEntry(appId: string): string {
@@ -39,17 +41,20 @@ Singleton {
     }
 
     function getToplevelAppId(toplevel: HyprlandToplevel): string {
-        if (!toplevel) return "";
-        return (toplevel.wayland?.appId || toplevel.initialClass || toplevel.class) ?? ""
+        if (!toplevel)
+            return "";
+        return (toplevel.wayland?.appId || toplevel.initialClass || toplevel.class) ?? "";
     }
 
     function getToplevelEntry(toplevel: HyprlandToplevel): DesktopEntry {
-        if (!toplevel) return null;
+        if (!toplevel)
+            return null;
         return heuristicLookup(getToplevelAppId(toplevel));
     }
 
     function getToplevelIcon(toplevel: HyprlandToplevel): string {
-        if (!toplevel) return "";
+        if (!toplevel)
+            return "";
         return getAppIcon(getToplevelAppId(toplevel));
     }
 }

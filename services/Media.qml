@@ -8,7 +8,7 @@ Singleton {
 
     ScriptModel {
         id: players
-        values: Mpris.players.values.filter((p) => p.trackTitle)
+        values: Mpris.players.values.filter(p => p.trackTitle)
     }
 
     function getProgress(player: MprisPlayer): real {

@@ -20,7 +20,7 @@ WrapperRectangle {
         orientation: Gradient.Vertical
 
         property real saturation: root.selected ? Colors.accentSaturation : 0
-        property real lightness: root.selected ? Colors.accentLightness: 1
+        property real lightness: root.selected ? Colors.accentLightness : 1
         property real opacityMultiplier: 1 + (root.selected ? 2 : 0) + (hoverHandler.hovered ? 1 : 0)
 
         Behavior on opacityMultiplier {
@@ -43,22 +43,12 @@ WrapperRectangle {
 
         GradientStop {
             position: 0
-            color: Qt.hsla(
-                Colors.accentHue,
-                gradient.saturation,
-                gradient.lightness,
-                0.06 * gradient.opacityMultiplier
-            )
+            color: Qt.hsla(Colors.accentHue, gradient.saturation, gradient.lightness, 0.06 * gradient.opacityMultiplier)
         }
 
         GradientStop {
             position: 1
-            color: Qt.hsla(
-                Colors.accentHue,
-                gradient.saturation,
-                gradient.lightness,
-                0.04 * gradient.opacityMultiplier
-            )
+            color: Qt.hsla(Colors.accentHue, gradient.saturation, gradient.lightness, 0.04 * gradient.opacityMultiplier)
         }
     }
 

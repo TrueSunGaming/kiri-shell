@@ -48,15 +48,15 @@ PanelWindow {
             id: grid
             anchors.fill: parent
 
-            items: WidgetConfig.widgets.map((v) => loaderGridItemComponent.createObject(null, {
-                        widgetID: v.widgetID,
-                        anchor: v.anchor,
-                        row: v.row,
-                        column: v.column,
-                        rowSpan: v.rowSpan,
-                        columnSpan: v.columnSpan,
-                        options: v.options
-            }))
+            items: WidgetConfig.widgets.map(v => loaderGridItemComponent.createObject(null, {
+                    widgetID: v.widgetID,
+                    anchor: v.anchor,
+                    row: v.row,
+                    column: v.column,
+                    rowSpan: v.rowSpan,
+                    columnSpan: v.columnSpan,
+                    options: v.options
+                }))
         }
 
         TapHandler {

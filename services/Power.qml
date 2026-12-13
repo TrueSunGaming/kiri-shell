@@ -12,7 +12,7 @@ Singleton {
     readonly property int batteryLevel: {
         for (let i = 0; i < levels.length; i++) {
             if (percentage <= levels[i])
-            return levels[i];
+                return levels[i];
         }
         return levels[0];
     }

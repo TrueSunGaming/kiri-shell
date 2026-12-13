@@ -21,7 +21,7 @@ PanelWindow {
 
         function onRawEvent(event: HyprlandEvent): void {
             if (event.name == "monitorremoved" && event.data == root.screenName)
-            alertRepeater.model = [];
+                alertRepeater.model = [];
         }
     }
 

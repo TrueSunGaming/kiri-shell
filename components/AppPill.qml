@@ -20,8 +20,8 @@ AccentPill {
         }
 
         StyleText {
-            Layout.fillWidth: true
             id: textItem
+            Layout.fillWidth: true
             text: root.appName
         }
     }

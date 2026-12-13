@@ -22,17 +22,22 @@ StandardMenuBarPopup {
     readonly property bool anyHover: hovered
 
     onAnyHoverChanged: {
-        if (!osdActive) return;
-        if (anyHover) changeTimeout.stop();
-        else changeTimeout.restart();
+        if (!osdActive)
+            return;
+        if (anyHover)
+            changeTimeout.stop();
+        else
+            changeTimeout.restart();
     }
 
     Connections {
         target: Audio
         function onVolumeChanged(): void {
-            if (root.menuBar.screen.name != Hyprland.focusedMonitor.name) return;
+            if (root.menuBar.screen.name != Hyprland.focusedMonitor.name)
+                return;
             root.osdActive = true;
-            if (!anyHover) changeTimeout.restart();
+            if (!anyHover)
+                changeTimeout.restart();
         }
     }
 

@@ -33,7 +33,8 @@ Singleton {
     readonly property ScriptModel scripts: ScriptModel {
         values: {
             const result = [];
-            for (let i = 0; i < scriptInstantiator.count; i++) result.push(scriptInstantiator.objectAt(i));
+            for (let i = 0; i < scriptInstantiator.count; i++)
+                result.push(scriptInstantiator.objectAt(i));
             return result;
         }
     }

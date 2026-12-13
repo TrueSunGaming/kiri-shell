@@ -1,15 +1,16 @@
 #pragma once
 
+#include <QtQml/qqmlregistration.h>
+
+#include <iostream>
 #include <QObject>
 #include <QString>
-#include <QtQml/qqmlregistration.h>
-#include <iostream>
 
 class Hello : public QObject {
     Q_OBJECT
     QML_ELEMENT
 
-  public:
+public:
     explicit Hello(QObject *parent = nullptr) : QObject(parent) {
         std::cout << "Hello, world!" << std::endl;
     }

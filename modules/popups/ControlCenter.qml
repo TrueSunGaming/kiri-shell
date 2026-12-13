@@ -84,17 +84,20 @@ MenuBarPopup {
     property MonitorData lastMonitor: null
 
     function addToMonitor(): void {
-        if (lastMonitor?.controlCenter == this) lastMonitor.controlCenter = null;
+        if (lastMonitor?.controlCenter == this)
+            lastMonitor.controlCenter = null;
         lastMonitor = null;
 
         const monitor = Hypr.getMonitor(screen);
-        if (!monitor) return;
+        if (!monitor)
+            return;
         monitor.controlCenter = this;
         lastMonitor = monitor;
     }
 
     function detachFromMonitor(): void {
-        if (lastMonitor?.controlCenter == this) lastMonitor.controlCenter = null;
+        if (lastMonitor?.controlCenter == this)
+            lastMonitor.controlCenter = null;
         lastMonitor = null;
     }
 

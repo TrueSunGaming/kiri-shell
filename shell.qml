@@ -46,7 +46,7 @@ ShellRoot {
             Component.onDestruction: {
                 const idx = root.screens.indexOf(this);
                 if (idx >= 0)
-                root.screens.splice(idx, 1);
+                    root.screens.splice(idx, 1);
             }
         }
     }
@@ -80,7 +80,7 @@ ShellRoot {
 
         function open(): void {
             root.settingsMenuComponent.createObject(settingsContainer, {
-                    screen: root.focusedScreen.modelData
+                screen: root.focusedScreen.modelData
             });
         }
 

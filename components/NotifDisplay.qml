@@ -6,7 +6,7 @@ import qs.data
 GlassContainer {
     id: root
     required property Notification notif
-    signal finished()
+    signal finished
 
     Layout.preferredHeight: implicitHeight * animProgress
 
@@ -28,7 +28,8 @@ GlassContainer {
 
     onAnimProgressChanged: {
         if (animProgress <= 0 && closeOnZeroAnim) {
-            if (dismissOnClose) notif.dismiss();
+            if (dismissOnClose)
+                notif.dismiss();
             finished();
         }
     }

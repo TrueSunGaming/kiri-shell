@@ -24,12 +24,14 @@ PanelWindow {
     property var items: []
 
     readonly property string searchMode: {
-        if (searchBox.text.trim().startsWith(">")) return "script";
+        if (searchBox.text.trim().startsWith(">"))
+            return "script";
         return "app";
     }
 
     readonly property string searchText: {
-        if (searchMode == "script") return searchBox.text.slice(1).trim();
+        if (searchMode == "script")
+            return searchBox.text.slice(1).trim();
         return searchBox.text.trim();
     }
 
@@ -47,11 +49,14 @@ PanelWindow {
 
     onSelectedIndexChanged: {
         const item = root.items[root.selectedIndex];
-        if (!item) return;
+        if (!item)
+            return;
         const top = item.y;
         const bottom = item.y + item.height;
-        if (top < appList.contentY) appList.contentY = top;
-        else if (bottom > appList.contentY + appList.height) appList.contentY = bottom - appList.height;
+        if (top < appList.contentY)
+            appList.contentY = top;
+        else if (bottom > appList.contentY + appList.height)
+            appList.contentY = bottom - appList.height;
     }
 
     onOpenChanged: {
@@ -72,46 +77,54 @@ PanelWindow {
     }
 
     function openEntry(entry: DesktopEntry): void {
-        if (!entry) return;
-        Quickshell.execDetached({ command: entry.command, workingDirectory: Quickshell.env("HOME") });
+        if (!entry)
+            return;
+        Quickshell.execDetached({
+            command: entry.command,
+            workingDirectory: Quickshell.env("HOME")
+        });
     }
 
     function openSelected(): void {
-        if (selectedItem instanceof DesktopEntry) openEntry(selectedItem);
-        if (selectedItem instanceof ScriptData) selectedItem.run();
+        if (selectedItem instanceof DesktopEntry)
+            openEntry(selectedItem);
+        if (selectedItem instanceof ScriptData)
+            selectedItem.run();
         root.open = false;
     }
 
     function refreshEntries(): void {
-        switch(root.searchMode) {
-            case "script":
+        switch (root.searchMode) {
+        case "script":
             root.entries = Fuzzy.fuzzySearch(Scripts.scripts.values, searchText, app => app.name);
             break;
-
-            case "app":
+        case "app":
             root.entries = Fuzzy.fuzzySearch(DesktopEntries.applications.values, searchText, app => app.name);
             break;
         }
     }
 
     function clearItems(): void {
-        for (const item of root.items) item.destroy();
+        for (const item of root.items)
+            item.destroy();
         root.items = [];
     }
 
     function rebuildList(): void {
-        if (!appColumn) return;
+        if (!appColumn)
+            return;
         clearItems();
         for (let i = 0; i < root.entries.length; i++) {
             const result = root.entries[i];
             const item = root.launcherItemComponent.createObject(appColumn, {
-                    index: i,
-                    name: Fuzzy.toRichText(result, Colors.toHex(Colors.accent)),
-                    description: result.item.comment,
-                    icon: result.item.icon,
-                    materialIcon: result.item instanceof ScriptData
+                index: i,
+                name: Fuzzy.toRichText(result, Colors.toHex(Colors.accent)),
+                description: result.item.comment,
+                icon: result.item.icon,
+                materialIcon: result.item instanceof ScriptData
             });
-            if (item) root.items.push(item);
+            if (item)
+                root.items.push(item);
         }
     }
 
@@ -175,19 +188,26 @@ PanelWindow {
 
                 onTextChanged: {
                     root.selectedIndex = 0;
-                    if (root.open) rebuildTimer.restart();
+                    if (root.open)
+                        rebuildTimer.restart();
                 }
 
                 Keys.onEscapePressed: root.open = false
                 Keys.onUpPressed: {
-                    if (root.entries.length == 0) return;
-                    if (root.selectedIndex > 0) root.selectedIndex--;
-                    else root.selectedIndex = root.entries.length - 1;
+                    if (root.entries.length == 0)
+                        return;
+                    if (root.selectedIndex > 0)
+                        root.selectedIndex--;
+                    else
+                        root.selectedIndex = root.entries.length - 1;
                 }
                 Keys.onDownPressed: {
-                    if (root.entries.length == 0) return;
-                    if (root.selectedIndex < root.entries.length - 1) root.selectedIndex++;
-                    else root.selectedIndex = 0;
+                    if (root.entries.length == 0)
+                        return;
+                    if (root.selectedIndex < root.entries.length - 1)
+                        root.selectedIndex++;
+                    else
+                        root.selectedIndex = 0;
                 }
                 Keys.onReturnPressed: root.openSelected()
             }

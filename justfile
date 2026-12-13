@@ -42,3 +42,10 @@ cloc:
 reset_config: kill
     rm -rf ~/.config/kiri-shell
     just run_no_build
+
+format:
+    #!/usr/bin/env sh
+
+    find . -type f -name "*.qml" -exec qmlformat -i {} + &
+    find ./plugin -type f \( -name "*.cpp" -o -name "*.hpp" \) -exec clang-format -i {} + &
+    wait

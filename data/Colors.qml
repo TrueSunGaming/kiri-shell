@@ -57,8 +57,8 @@ Singleton {
         const r = c1.r * c1.a + c2.r * c2.a;
         const g = c1.g * c1.a + c2.g * c2.a;
         const b = c1.b * c1.a + c2.b * c2.a;
-        const a = c1.a + c2.a
-        return Qt.rgba(r / a, g / a, b / a, a)
+        const a = c1.a + c2.a;
+        return Qt.rgba(r / a, g / a, b / a, a);
     }
 
     function toHex(color: color): string {

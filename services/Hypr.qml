@@ -20,7 +20,8 @@ Singleton {
             Component.onCompleted: root.monitors.push(this)
             Component.onDestruction: {
                 const idx = root.monitors.indexOf(this);
-                if (idx >= 0) root.monitors.splice(idx, 1);
+                if (idx >= 0)
+                    root.monitors.splice(idx, 1);
             }
         }
     }
@@ -29,8 +30,10 @@ Singleton {
         target: Hyprland
 
         function onRawEvent(event: HyprlandEvent): void {
-            if (event.name == "changefloatingmode") Hyprland.refreshToplevels();
-            if (event.name == "configreloaded") injectConfig.running = true;
+            if (event.name == "changefloatingmode")
+                Hyprland.refreshToplevels();
+            if (event.name == "configreloaded")
+                injectConfig.running = true;
         }
     }
 
@@ -43,7 +46,7 @@ Singleton {
     }
 
     function getMonitor(screen: ShellScreen): MonitorData {
-        return monitors.find((md) => md.screen == screen);
+        return monitors.find(md => md.screen == screen);
     }
 
     readonly property int maxWorkspace: Hyprland.workspaces.values.reduce((t, v) => Math.max(t, v.id), -1)

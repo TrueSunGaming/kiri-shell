@@ -8,8 +8,8 @@ Singleton {
     id: root
 
     readonly property PwNode sink: Pipewire.defaultAudioSink
-    readonly property list<PwNode> streams: Pipewire.nodes.values.filter((n) => n.isStream && n.audio);
-    readonly property list<PwNode> sinks: Pipewire.nodes.values.filter((n) => n.isSink && !n.isStream && n.audio);
+    readonly property list<PwNode> streams: Pipewire.nodes.values.filter(n => n.isStream && n.audio)
+    readonly property list<PwNode> sinks: Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && n.audio)
     readonly property PwNodeAudio audio: sink?.audio ?? null
 
     PwObjectTracker {
@@ -25,7 +25,7 @@ Singleton {
     readonly property string sinkName: getNodeName(sink)
 
     function getNodeName(node: PwNode): string {
-        return node?.description || node?.nickname || node?.name || "Unknown"
+        return node?.description || node?.nickname || node?.name || "Unknown";
     }
 
     function getNodePID(node: PwNode): int {
@@ -36,11 +36,12 @@ Singleton {
         const pid = getNodePID(node);
         PID.loadPPID(pid);
         void PID.result[pid];
-        return Hyprland.toplevels.values.find((t) => t.lastIpcObject?.pid == PID.result[pid]) ?? null;
+        return Hyprland.toplevels.values.find(t => t.lastIpcObject?.pid == PID.result[pid]) ?? null;
     }
 
     function setVolume(vol: real): void {
-        if (!audio) return;
+        if (!audio)
+            return;
         audio.volume = vol / 100;
     }
 

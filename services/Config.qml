@@ -30,7 +30,7 @@ Singleton {
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
 
-        onLoadFailed: (err) => {
+        onLoadFailed: err => {
             if (err == FileViewError.FileNotFound) {
                 writeAdapter();
                 return;

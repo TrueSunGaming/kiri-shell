@@ -18,7 +18,7 @@ Singleton {
         function onWidgetsChanged() {
             const parsed = [];
             for (const i of Config.data.desktop.widgets) {
-                parsed.push(gridItemComponent.createObject(null, i))
+                parsed.push(gridItemComponent.createObject(null, i));
             }
             root.widgets = parsed;
         }

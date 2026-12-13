@@ -15,16 +15,20 @@ Singleton {
 
     readonly property int notifCount: notifications.values.length
     readonly property string notifIcon: {
-        if (silenced) return "notifications_off";
-        if (notifCount > 0) return "notifications_unread";
+        if (silenced)
+            return "notifications_off";
+        if (notifCount > 0)
+            return "notifications_unread";
         return "notifications";
     }
 
     function sendNotification(notif: Notification): void {
         notif.tracked = true;
         notification(notif);
-        if (notif.lastGeneration) return;
-        if (!silenced) notificationAlert(notif);
+        if (notif.lastGeneration)
+            return;
+        if (!silenced)
+            notificationAlert(notif);
     }
 
     NotificationServer {
@@ -34,6 +38,6 @@ Singleton {
         bodyMarkupSupported: true
         persistenceSupported: true
 
-        onNotification: (n) => root.sendNotification(n)
+        onNotification: n => root.sendNotification(n)
     }
 }

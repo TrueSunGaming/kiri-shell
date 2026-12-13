@@ -27,9 +27,12 @@ Item {
     implicitHeight: currentItem?.implicitHeight ?? 1
 
     function clampIndex(index: int): int {
-        if (itemCount == 0) return 0;
-        if (index < 0) return itemCount + (index + 1) % itemCount - 1;
-        if (index >= itemCount) return index % itemCount;
+        if (itemCount == 0)
+            return 0;
+        if (index < 0)
+            return itemCount + (index + 1) % itemCount - 1;
+        if (index >= itemCount)
+            return index % itemCount;
         return index;
     }
 
@@ -70,7 +73,7 @@ Item {
             delegate: root.delegate
 
             onItemAdded: (_, item) => {
-                root.repeaterUpdateChanged()
+                root.repeaterUpdateChanged();
                 // scroll offset is negative
                 item.opacity = Qt.binding(() => 1 - Math.abs(scrollOffset + item.x) / item.width);
             }

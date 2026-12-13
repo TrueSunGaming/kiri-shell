@@ -130,9 +130,8 @@ PanelWindow {
                     }
 
                     MenuBarItem {
-                        Layout.leftMargin: Sizing.sizeMicro
-
                         id: activeAppItem
+                        Layout.leftMargin: Sizing.sizeMicro
 
                         RowLayout {
                             spacing: Sizing.sizeMicro
@@ -203,8 +202,10 @@ PanelWindow {
                     tooltip: `${Audio.sinkName} (${Audio.volume}%)`
 
                     onTapped: {
-                        if (!selected) return;
-                        if (!popup.osdActive) return;
+                        if (!selected)
+                            return;
+                        if (!popup.osdActive)
+                            return;
                         root.selectedItem = null;
                         popup.osdActive = false;
                     }
@@ -306,7 +307,7 @@ PanelWindow {
         }
 
         TapHandler {
-            onTapped: root.selectedItem = null;
+            onTapped: root.selectedItem = null
         }
     }
 
@@ -326,15 +327,18 @@ PanelWindow {
         onPopupOpenChanged: {
             if (!popupOpen) {
                 const index = root.openPopups.indexOf(popup);
-                if (index != -1) root.openPopups.splice(index, 1);
+                if (index != -1)
+                    root.openPopups.splice(index, 1);
                 return;
             }
 
-            if (!root.openPopups.includes(popup)) root.openPopups.push(popup);
+            if (!root.openPopups.includes(popup))
+                root.openPopups.push(popup);
         }
 
         function deselect(): void {
-            if (root.selectedItem == this) root.selectedItem = null;
+            if (root.selectedItem == this)
+                root.selectedItem = null;
         }
 
         Behavior on bgOpacity {
@@ -362,7 +366,8 @@ PanelWindow {
                     return;
                 }
 
-                if (menuBarItem.selectable) root.selectedItem = menuBarItem;
+                if (menuBarItem.selectable)
+                    root.selectedItem = menuBarItem;
 
                 menuBarItem.tapped();
             }

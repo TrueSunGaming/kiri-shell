@@ -38,8 +38,12 @@ PanelWindow {
     }
 
     function openEntry(entry: DesktopEntry): void {
-        if (!entry) return;
-        Quickshell.execDetached({ command: entry.command, workingDirectory: Quickshell.env("HOME") });
+        if (!entry)
+            return;
+        Quickshell.execDetached({
+            command: entry.command,
+            workingDirectory: Quickshell.env("HOME")
+        });
         root.open = false;
     }
 
@@ -101,18 +105,24 @@ PanelWindow {
                 font.pixelSize: Sizing.sizeXXL
                 error: appList.model.values.length == 0
 
-                onTextChanged: root.selectedIndex = 0;
+                onTextChanged: root.selectedIndex = 0
 
                 Keys.onEscapePressed: root.open = false
                 Keys.onUpPressed: {
-                    if (appList.model.values.length == 0) return;
-                    if (root.selectedIndex > 0) root.selectedIndex--;
-                    else root.selectedIndex = appList.model.values.length - 1;
+                    if (appList.model.values.length == 0)
+                        return;
+                    if (root.selectedIndex > 0)
+                        root.selectedIndex--;
+                    else
+                        root.selectedIndex = appList.model.values.length - 1;
                 }
                 Keys.onDownPressed: {
-                    if (appList.model.values.length == 0) return;
-                    if (root.selectedIndex < appList.model.values.length - 1) root.selectedIndex++;
-                    else root.selectedIndex = 0;
+                    if (appList.model.values.length == 0)
+                        return;
+                    if (root.selectedIndex < appList.model.values.length - 1)
+                        root.selectedIndex++;
+                    else
+                        root.selectedIndex = 0;
                 }
                 Keys.onReturnPressed: root.openEntry(appList.model.values[root.selectedIndex].item)
             }

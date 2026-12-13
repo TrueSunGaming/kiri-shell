@@ -12,22 +12,27 @@ Scope {
 
     readonly property list<HyprlandToplevel> toplevels: activeWorkspace?.toplevels.values ?? []
     readonly property bool desktopOnly: toplevels.length == 0
-    readonly property bool floatingOnly: desktopOnly || toplevels.every((t) => t.lastIpcObject.floating ?? false)
+    readonly property bool floatingOnly: desktopOnly || toplevels.every(t => t.lastIpcObject.floating ?? false)
 
     readonly property HyprlandToplevel focusedToplevel: {
-        if (!activeWorkspace) return null;
-        if (Hyprland.activeToplevel && Hyprland.activeToplevel.workspace == activeWorkspace) return Hyprland.activeToplevel;
+        if (!activeWorkspace)
+            return null;
+        if (Hyprland.activeToplevel && Hyprland.activeToplevel.workspace == activeWorkspace)
+            return Hyprland.activeToplevel;
         return null;
     }
 
     property HyprlandToplevel lastFocusedToplevel: null
     onFocusedToplevelChanged: {
-        if (focusedToplevel != null) lastFocusedToplevel = focusedToplevel;
+        if (focusedToplevel != null)
+            lastFocusedToplevel = focusedToplevel;
     }
 
     readonly property HyprlandToplevel activeToplevelFallback: {
-        if (!activeWorkspace) return null;
-        if (lastFocusedToplevel && lastFocusedToplevel.workspace == activeWorkspace) return lastFocusedToplevel;
+        if (!activeWorkspace)
+            return null;
+        if (lastFocusedToplevel && lastFocusedToplevel.workspace == activeWorkspace)
+            return lastFocusedToplevel;
         return activeWorkspace.toplevels.values[0] ?? null;
     }
 
