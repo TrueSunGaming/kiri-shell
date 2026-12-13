@@ -16,11 +16,13 @@ Singleton {
 
     readonly property color error: Qt.hsla(0, 0.8, 0.5, 1)
 
-    readonly property color baseShield: createShield(0.32, 0.08)
-    readonly property real shieldTint: 0.07
+    readonly property real glassBrightness: Config.data.style.glass.brightness
+    readonly property real glassOpacity: Config.data.style.glass.opacity
+    readonly property color baseShield: Qt.rgba(glassBrightness, glassBrightness, glassBrightness, glassOpacity)
+    readonly property real shieldTint: Config.data.style.glass.tintBase
     readonly property color shield: createAccentShield(shieldTint)
     readonly property color subShield: createSubShield(shield)
-    readonly property real accentShieldTint: 0.5
+    readonly property real accentShieldTint: Config.data.style.glass.tintStrong
     readonly property color accentShield: createAccentShield(accentShieldTint)
     readonly property color accentSubShield: createSubShield(accentShield)
 

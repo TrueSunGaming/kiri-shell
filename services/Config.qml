@@ -26,6 +26,7 @@ Singleton {
         id: configFile
         path: root.configDir + "/config.json"
         watchChanges: true
+        onLoaded: writeAdapter()
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
 
@@ -45,6 +46,16 @@ Singleton {
                     property real accentHue: 178
                     property real accentSaturation: 0.54
                     property real accentLightness: 0.48
+                }
+
+                property JsonObject glass: JsonObject {
+                    property bool noiseEnabled: true
+                    property real noiseIntensity: 0.35
+                    property real tintBase: 0.07
+                    property real tintStrong: 0.5
+                    property real borderOpacity: 0.5
+                    property real brightness: 0.2
+                    property real opacity: 0.7
                 }
             }
 
