@@ -20,7 +20,7 @@ Singleton {
     function getComponentPath(name: string): string {
         const data = getData(name);
         if (!data)
-        return "";
+            return "";
         return Qt.resolvedUrl(`../modules/widgets/${data.component}.qml`);
     }
 }
