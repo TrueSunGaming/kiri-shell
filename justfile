@@ -1,6 +1,6 @@
 qsb_flags := '--glsl "100 es,120,150" --hlsl 50 --msl 12'
 
-export QML_IMPORT_PATH := justfile_directory() / "plugin/build"
+export QML_IMPORT_PATH := justfile_directory() / "plugin/build" / "KiriPlugin"
 
 default: build
 
