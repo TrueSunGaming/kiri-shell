@@ -7,7 +7,6 @@ PopupWindow {
     id: root
 
     required property Item anchorItem
-    required property HoverHandler hoverHandler
 
     property bool open: false
 
@@ -19,10 +18,10 @@ PopupWindow {
     color: "transparent"
     surfaceFormat.opaque: false
 
-    function openMenu(): void {
+    function openMenu(position: point): void {
         open = true;
-        anchor.rect.x = hoverHandler.point.position.x;
-        anchor.rect.y = hoverHandler.point.position.y;
+        anchor.rect.x = position.x;
+        anchor.rect.y = position.y;
     }
 
     function closeMenu(): void {

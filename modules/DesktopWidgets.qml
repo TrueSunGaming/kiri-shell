@@ -61,7 +61,7 @@ PanelWindow {
 
         TapHandler {
             acceptedButtons: Qt.RightButton
-            onTapped: contextMenu.menu.openMenu()
+            onTapped: contextMenu.menu.openMenu(point.position)
         }
 
         ContextMenuHandler {
