@@ -6,3 +6,5 @@ SortIncludes: CaseInsensitive
 AllowShortIfStatementsOnASingleLine: AllIfsAndElse
 AccessModifierOffset: -4
 PointerAlignment: Right
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtEOF: true
