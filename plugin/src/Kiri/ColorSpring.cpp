@@ -10,53 +10,45 @@ namespace {
 
 constexpr int FrameInterval = 16;
 constexpr qreal FrameSeconds = FrameInterval / 1000.0;
-constexpr qreal HueEpsilon = 0.001;
+constexpr qreal ChromaEpsilon = 0.001;
 
-bool colorsMatch(const QColor &first, const QColor &second) {
-    if (!first.isValid() || !second.isValid()) return false;
+struct SpringParameters {
+    qreal spring;
+    qreal damping;
+    qreal mass;
+    qreal epsilon;
+};
 
-    const QColor firstExtended = first.toExtendedRgb();
-    const QColor secondExtended = second.toExtendedRgb();
-    return std::abs(firstExtended.redF() - secondExtended.redF()) < 1e-9 &&
-           std::abs(firstExtended.greenF() - secondExtended.greenF()) < 1e-9 &&
-           std::abs(firstExtended.blueF() - secondExtended.blueF()) < 1e-9 &&
-           std::abs(firstExtended.alphaF() - secondExtended.alphaF()) < 1e-9;
+SpringParameters parametersOf(const QQuickSpringAnimation &animation) {
+    return {animation.spring(), animation.damping(), animation.mass(), animation.epsilon()};
 }
 
-qreal shortestHueDelta(qreal from, qreal to) {
-    return std::remainder(to - from, 1.0);
+qreal nextVelocity(qreal velocity, qreal difference, const SpringParameters &parameters) {
+    if (parameters.mass != 1.0)
+        return velocity + (parameters.spring * difference - parameters.damping * velocity) / parameters.mass;
+
+    return velocity + parameters.spring * difference - parameters.damping * velocity;
 }
 
-qreal nextVelocity(qreal velocity, qreal difference, qreal spring, qreal damping, qreal mass) {
-    if (mass != 1.0) return velocity + (spring * difference - damping * velocity) / mass;
+void advanceStep(ColorSpring::State &state, const SpringParameters &parameters) {
+    state.lightnessVelocity = nextVelocity(state.lightnessVelocity,
+                                           state.targetLightness - state.lightness,
+                                           parameters);
+    state.chromaVelocity = nextVelocity(state.chromaVelocity,
+                                        state.targetChroma - state.chroma,
+                                        parameters);
+    state.hueVelocity = nextVelocity(state.hueVelocity, state.targetHue - state.hue, parameters);
+    state.alphaVelocity = nextVelocity(state.alphaVelocity, state.targetAlpha - state.alpha, parameters);
 
-    return velocity + spring * difference - damping * velocity;
+    state.lightness += state.lightnessVelocity * FrameSeconds;
+    state.chroma += state.chromaVelocity * FrameSeconds;
+    state.hue += state.hueVelocity * FrameSeconds;
+    state.alpha += state.alphaVelocity * FrameSeconds;
 }
 
-void advanceState(ColorSpring::State &state, int steps, qreal spring, qreal damping, qreal mass) {
-    for (int i = 0; i < steps; ++i) {
-        state.lightnessVelocity = nextVelocity(state.lightnessVelocity,
-                                               state.targetLightness - state.lightness,
-                                               spring,
-                                               damping,
-                                               mass);
-        state.chromaVelocity = nextVelocity(state.chromaVelocity,
-                                            state.targetChroma - state.chroma,
-                                            spring,
-                                            damping,
-                                            mass);
-        state.hueVelocity = nextVelocity(state.hueVelocity, state.targetHue - state.hue, spring, damping, mass);
-        state.alphaVelocity = nextVelocity(state.alphaVelocity,
-                                           state.targetAlpha - state.alpha,
-                                           spring,
-                                           damping,
-                                           mass);
-
-        state.lightness += state.lightnessVelocity * FrameSeconds;
-        state.chroma += state.chromaVelocity * FrameSeconds;
-        state.hue += state.hueVelocity * FrameSeconds;
-        state.alpha += state.alphaVelocity * FrameSeconds;
-    }
+void advanceState(ColorSpring::State &state, int steps, const SpringParameters &parameters) {
+    for (int i = 0; i < steps; ++i)
+        advanceStep(state, parameters);
 }
 
 bool stateSettled(const ColorSpring::State &state, qreal epsilon) {
@@ -84,7 +76,67 @@ QColor stateColor(const ColorSpring::State &state) {
     return oklchToColor(state.lightness, state.chroma, state.hue * 360.0, state.alpha);
 }
 
-}  // namespace
+bool colorsMatch(const QColor &first, const QColor &second) {
+    if (!first.isValid() || !second.isValid()) return false;
+
+    const QColor firstExtended = first.toExtendedRgb();
+    const QColor secondExtended = second.toExtendedRgb();
+    return std::abs(firstExtended.redF() - secondExtended.redF()) < 1e-9 &&
+           std::abs(firstExtended.greenF() - secondExtended.greenF()) < 1e-9 &&
+           std::abs(firstExtended.blueF() - secondExtended.blueF()) < 1e-9 &&
+           std::abs(firstExtended.alphaF() - secondExtended.alphaF()) < 1e-9;
+}
+
+void placeState(ColorSpring::State &state, const QColor &color) {
+    const Oklch position = oklchFromColor(color);
+
+    state = ColorSpring::State();
+    state.lightness = position.lightness;
+    state.chroma = position.chroma;
+    state.hue = position.hue / 360.0;
+    state.alpha = position.alpha;
+    state.lastColor = color;
+    state.initialized = true;
+}
+
+qreal shortestHueDelta(qreal from, qreal to) {
+    return std::remainder(to - from, 1.0);
+}
+
+void aimState(ColorSpring::State &state, const Oklch &target) {
+    state.targetLightness = target.lightness;
+    state.targetChroma = target.chroma;
+    state.targetAlpha = target.alpha;
+
+    if (target.chroma < ChromaEpsilon) {
+        state.targetHue = state.hue;
+        return;
+    }
+
+    state.targetHue = state.hue + shortestHueDelta(state.hue, target.hue / 360.0);
+    if (state.chroma < ChromaEpsilon) {
+        state.hue = state.targetHue;
+        state.hueVelocity = 0.0;
+    }
+}
+
+void retargetState(ColorSpring::State &state, const QColor &from, const QColor &to) {
+    if (!state.initialized || !colorsMatch(state.lastColor, from))
+        placeState(state, from);
+
+    aimState(state, oklchFromColor(to));
+}
+
+bool isColorAction(const QQuickStateAction &action) {
+    return action.property.propertyMetaType() == QMetaType::fromType<QColor>() &&
+           action.property.isWritable();
+}
+
+bool actionColors(const QQuickStateAction &action, bool backward, QColor &from, QColor &to) {
+    from = (backward ? action.toValue : action.fromValue).value<QColor>();
+    to = (backward ? action.fromValue : action.toValue).value<QColor>();
+    return from.isValid() && to.isValid();
+}
 
 class ColorSpringJob : public QAbstractAnimationJob {
 public:
@@ -93,8 +145,8 @@ public:
         ColorSpring::State *state;
     };
 
-    ColorSpringJob(const QList<Target> &targets, qreal spring, qreal damping, qreal mass, qreal epsilon)
-        : m_targets(targets), m_spring(spring), m_damping(damping), m_mass(mass), m_epsilon(epsilon) {}
+    ColorSpringJob(const QList<Target> &targets, const SpringParameters &parameters)
+        : m_targets(targets), m_parameters(parameters) {}
 
     int duration() const override { return -1; }
 
@@ -106,36 +158,45 @@ protected:
         const int steps = elapsed / FrameInterval;
         m_lastTime = time - (elapsed - steps * FrameInterval);
 
-        bool settled = true;
-        for (const Target &target : m_targets) {
-            ColorSpring::State &state = *target.state;
-            advanceState(state, steps, m_spring, m_damping, m_mass);
-            if (!stateSettled(state, m_epsilon)) settled = false;
-        }
-
-        for (const Target &target : m_targets) {
-            ColorSpring::State &state = *target.state;
-            if (settled) settleState(state);
-
-            const QColor color = stateColor(state);
-            state.lastColor = color;
-            QQmlPropertyPrivate::write(target.property,
-                                       color,
-                                       QQmlPropertyData::BypassInterceptor |
-                                           QQmlPropertyData::DontRemoveBinding);
-        }
+        const bool settled = advance(steps);
+        write(settled);
 
         if (settled) stop();
     }
 
 private:
+    bool advance(int steps) {
+        bool settled = true;
+        for (const Target &target : m_targets) {
+            advanceState(*target.state, steps, m_parameters);
+            settled = stateSettled(*target.state, m_parameters.epsilon) && settled;
+        }
+        return settled;
+    }
+
+    void write(bool settled) {
+        for (const Target &target : m_targets) {
+            ColorSpring::State &state = *target.state;
+            if (settled) settleState(state);
+
+            writeTarget(target, stateColor(state));
+        }
+    }
+
+    static void writeTarget(const Target &target, const QColor &color) {
+        target.state->lastColor = color;
+        QQmlPropertyPrivate::write(target.property,
+                                   color,
+                                   QQmlPropertyData::BypassInterceptor |
+                                       QQmlPropertyData::DontRemoveBinding);
+    }
+
     QList<Target> m_targets;
-    qreal m_spring;
-    qreal m_damping;
-    qreal m_mass;
-    qreal m_epsilon;
+    SpringParameters m_parameters;
     int m_lastTime = 0;
 };
+
+}  // namespace
 
 ColorSpring::ColorSpring(QObject *parent) : QQuickAbstractAnimation(parent) {}
 
@@ -144,45 +205,22 @@ QAbstractAnimationJob *ColorSpring::transition(QQuickStateActions &actions,
                                                TransitionDirection direction,
                                                QObject *) {
     QQuickSpringAnimation *animation = m_animation.value();
-    if (!animation || animation->spring() <= 0.0) return nullptr;
+    if (!animation) return nullptr;
+
+    const SpringParameters parameters = parametersOf(*animation);
+    if (parameters.spring <= 0.0) return nullptr;
+
+    const bool backward = direction == Backward;
 
     QList<QQuickStateAction *> matched;
     for (QQuickStateAction &action : actions) {
-        if (action.property.propertyMetaType() != QMetaType::fromType<QColor>()) continue;
-        if (!action.property.isWritable()) continue;
+        if (!isColorAction(action)) continue;
 
-        const QVariant &fromValue = direction == Backward ? action.toValue : action.fromValue;
-        const QVariant &toValue = direction == Backward ? action.fromValue : action.toValue;
-        const QColor fromColor = fromValue.value<QColor>();
-        const QColor toColor = toValue.value<QColor>();
-        if (!fromColor.isValid() || !toColor.isValid()) continue;
+        QColor from;
+        QColor to;
+        if (!actionColors(action, backward, from, to)) continue;
 
-        State &state = m_states[action.property];
-        if (!state.initialized || !colorsMatch(state.lastColor, fromColor)) {
-            state = State();
-            const Oklch start = oklchFromColor(fromColor);
-            state.lightness = start.lightness;
-            state.chroma = start.chroma;
-            state.hue = start.hue / 360.0;
-            state.alpha = start.alpha;
-            state.lastColor = fromColor;
-            state.initialized = true;
-        }
-
-        const Oklch end = oklchFromColor(toColor);
-        state.targetLightness = end.lightness;
-        state.targetChroma = end.chroma;
-        state.targetAlpha = end.alpha;
-        if (end.chroma < HueEpsilon) {
-            state.targetHue = state.hue;
-        } else {
-            state.targetHue = state.hue + shortestHueDelta(state.hue, end.hue / 360.0);
-            if (state.chroma < HueEpsilon) {
-                state.hue = state.targetHue;
-                state.hueVelocity = 0.0;
-            }
-        }
-
+        retargetState(m_states[action.property], from, to);
         modified << action.property;
         action.fromValue = action.toValue;
         matched << &action;
@@ -192,12 +230,8 @@ QAbstractAnimationJob *ColorSpring::transition(QQuickStateActions &actions,
 
     QList<ColorSpringJob::Target> targets;
     targets.reserve(matched.size());
-    for (QQuickStateAction *action : matched)
+    for (const QQuickStateAction *action : matched)
         targets.append({action->property, &m_states[action->property]});
 
-    return initInstance(new ColorSpringJob(targets,
-                                           animation->spring(),
-                                           animation->damping(),
-                                           animation->mass(),
-                                           animation->epsilon()));
+    return initInstance(new ColorSpringJob(targets, parameters));
 }
