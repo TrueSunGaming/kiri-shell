@@ -1,3 +1,4 @@
+import KiriPlugin
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -253,11 +254,15 @@ PanelWindow {
 
         property real tint: selected ? Colors.accentShieldTint : Colors.shieldTint
 
-        Behavior on tint {
-            Spring {}
+        Behavior on color {
+            ColorSpring {
+                Spring {
+                    damping: 1
+                }
+            }
         }
 
-        color: Colors.createSubShield(Colors.createAccentShield(tint))
+        color: selected ? Colors.accentShield : Colors.shield
         padding: Sizing.sizeM
 
         content: RowLayout {
@@ -295,6 +300,7 @@ PanelWindow {
                     font.pixelSize: Sizing.sizeL
                     bold: launcherItem.selected
                     elide: Text.ElideRight
+                    color: Colors.palette.onColor(launcherItem.color)
                 }
 
                 StyleText {
@@ -302,7 +308,7 @@ PanelWindow {
                     Layout.horizontalStretchFactor: 1
                     Layout.preferredWidth: 0
                     text: launcherItem.description
-                    color: Colors.secondaryText
+                    color: Colors.palette.secondaryOnColor(launcherItem.color)
                     italic: true
                     elide: Text.ElideRight
                     visible: text != ""
