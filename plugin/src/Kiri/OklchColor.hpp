@@ -5,47 +5,35 @@
 #include <QColor>
 #include <QObject>
 
+#include "qt_macros.hpp"
+
+struct Oklch {
+    qreal lightness;
+    qreal chroma;
+    qreal hue;
+    qreal alpha;
+};
+
+Oklch oklchFromColor(const QColor &color);
+QColor oklchToColor(qreal lightness, qreal chroma, qreal hue, qreal alpha = 1.0);
+
 class OklchColor : public QObject {
     Q_OBJECT
     QML_ELEMENT
 
-    Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged FINAL)
-    Q_PROPERTY(qreal lightness READ lightness WRITE setLightness NOTIFY lightnessChanged FINAL)
-    Q_PROPERTY(qreal chroma READ chroma WRITE setChroma NOTIFY chromaChanged FINAL)
-    Q_PROPERTY(qreal hue READ hue WRITE setHue NOTIFY hueChanged FINAL)
-    Q_PROPERTY(qreal alpha READ alpha WRITE setAlpha NOTIFY alphaChanged FINAL)
+    BINDABLE_PROP_RW(OklchColor, QColor, TRIV, color, NONTRIV, setColor);
+    BINDABLE_PROP_RW(OklchColor, qreal, TRIV, lightness, ZERO_ONE, setLightness);
+    BINDABLE_PROP_RW(OklchColor, qreal, TRIV, chroma, GT_ZERO, setChroma);
+    BINDABLE_PROP_RW(OklchColor, qreal, TRIV, hue, NONTRIV, setHue);
+    BINDABLE_PROP_INIT_VAL_RW(OklchColor, qreal, TRIV, alpha, ZERO_ONE, setAlpha, 1.0);
+
+    BINDABLE_PROP_RO(OklchColor, QColor, TRIV, onColor);
+    BINDABLE_PROP_RO(OklchColor, QColor, TRIV, secondaryOnColor);
+    BINDABLE_PROP_RO(OklchColor, QColor, TRIV, disabledOnColor);
 
 public:
     explicit OklchColor(QObject *parent = nullptr);
     explicit OklchColor(const QColor &color, QObject *parent = nullptr);
 
-    QColor color() const;
-    void setColor(const QColor &color);
-
-    qreal lightness() const;
-    void setLightness(qreal lightness);
-
-    qreal chroma() const;
-    void setChroma(qreal chroma);
-
-    qreal hue() const;
-    void setHue(qreal hue);
-
-    qreal alpha() const;
-    void setAlpha(qreal alpha);
-
-signals:
-    void colorChanged();
-    void lightnessChanged();
-    void chromaChanged();
-    void hueChanged();
-    void alphaChanged();
-
-private:
-    void assign(qreal lightness, qreal chroma, qreal hue, qreal alpha);
-
-    qreal m_lightness = 0.0;
-    qreal m_chroma = 0.0;
-    qreal m_hue = 0.0;
-    qreal m_alpha = 1.0;
+    Q_INVOKABLE qreal contrastRatio(OklchColor *other) const;
 };

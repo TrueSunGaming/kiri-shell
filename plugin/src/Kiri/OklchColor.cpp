@@ -8,13 +8,8 @@ namespace {
 
 constexpr qreal GamutTolerance = 1e-7;
 constexpr int GamutIterations = 24;
-
-struct Oklch {
-    qreal lightness;
-    qreal chroma;
-    qreal hue;
-    qreal alpha;
-};
+constexpr qreal SecondaryOnEmphasis = 0.3;
+constexpr qreal DisabledOnEmphasis = 0.6;
 
 struct LinearRgb {
     qreal r;
@@ -85,7 +80,68 @@ bool isInGamut(const LinearRgb &rgb) {
            rgb.b >= -GamutTolerance && rgb.b <= 1.0 + GamutTolerance;
 }
 
-QColor toQColor(qreal lightness, qreal chroma, qreal hue, qreal alpha) {
+qreal relativeLuminance(const QColor &color) {
+    const QColor extended = color.toExtendedRgb();
+    return 0.2126 * srgbToLinear(extended.redF()) +
+           0.7152 * srgbToLinear(extended.greenF()) +
+           0.0722 * srgbToLinear(extended.blueF());
+}
+
+qreal contrastBetween(const QColor &first, const QColor &second) {
+    const qreal firstLuminance = relativeLuminance(first);
+    const qreal secondLuminance = relativeLuminance(second);
+    const qreal lighter = std::max(firstLuminance, secondLuminance);
+    const qreal darker = std::min(firstLuminance, secondLuminance);
+    return (lighter + 0.05) / (darker + 0.05);
+}
+
+QColor compositedOver(const QColor &color, const QColor &backdrop) {
+    const qreal alpha = color.alphaF();
+    return QColor::fromRgbF(color.redF() * alpha + backdrop.redF() * (1.0 - alpha),
+                            color.greenF() * alpha + backdrop.greenF() * (1.0 - alpha),
+                            color.blueF() * alpha + backdrop.blueF() * (1.0 - alpha));
+}
+
+qreal worstCaseContrast(const QColor &first, const QColor &second) {
+    const QColor black = QColor(Qt::black);
+    const QColor white = QColor(Qt::white);
+    const qreal onBlack = contrastBetween(compositedOver(first, black), compositedOver(second, black));
+    const qreal onWhite = contrastBetween(compositedOver(first, white), compositedOver(second, white));
+    return std::min(onBlack, onWhite);
+}
+
+QColor onColorFor(const QColor &background) {
+    const qreal againstBlack = worstCaseContrast(QColor(Qt::black), background);
+    const qreal againstWhite = worstCaseContrast(QColor(Qt::white), background);
+    return againstBlack >= againstWhite ? QColor(Qt::black) : QColor(Qt::white);
+}
+
+QColor mixed(const QColor &from, const QColor &to, qreal amount) {
+    return QColor::fromRgbF(from.redF() + (to.redF() - from.redF()) * amount,
+                            from.greenF() + (to.greenF() - from.greenF()) * amount,
+                            from.blueF() + (to.blueF() - from.blueF()) * amount);
+}
+
+QColor emphasisColorFor(const QColor &background, qreal emphasis) {
+    const QColor onColor = onColorFor(background);
+    const QColor overBlack = mixed(onColor, compositedOver(background, QColor(Qt::black)), emphasis);
+    const QColor overWhite = mixed(onColor, compositedOver(background, QColor(Qt::white)), emphasis);
+    return worstCaseContrast(overBlack, background) >= worstCaseContrast(overWhite, background)
+               ? overBlack
+               : overWhite;
+}
+
+}  // namespace
+
+Oklch oklchFromColor(const QColor &color) {
+    const QColor extended = color.toExtendedRgb();
+    return oklchFromLinearRgb(srgbToLinear(extended.redF()),
+                              srgbToLinear(extended.greenF()),
+                              srgbToLinear(extended.blueF()),
+                              extended.alphaF());
+}
+
+QColor oklchToColor(qreal lightness, qreal chroma, qreal hue, qreal alpha) {
     lightness = std::clamp(lightness, 0.0, 1.0);
     chroma = std::max(chroma, 0.0);
     alpha = std::clamp(alpha, 0.0, 1.0);
@@ -107,83 +163,40 @@ QColor toQColor(qreal lightness, qreal chroma, qreal hue, qreal alpha) {
                             std::clamp(linearToSrgb(rgb.b), 0.0, 1.0), alpha);
 }
 
-}  // namespace
+OklchColor::OklchColor(QObject *parent) : QObject(parent) {
+    m_color.setBinding([this] {
+        return oklchToColor(m_lightness.value(),
+                            m_chroma.value(),
+                            m_hue.value(),
+                            m_alpha.value());
+    });
+    m_onColor.setBinding([this] { return onColorFor(m_color); });
+    m_secondaryOnColor.setBinding([this] { return emphasisColorFor(m_color, SecondaryOnEmphasis); });
+    m_disabledOnColor.setBinding([this] { return emphasisColorFor(m_color, DisabledOnEmphasis); });
+}
 
-OklchColor::OklchColor(QObject *parent) : QObject(parent) {}
-
-OklchColor::OklchColor(const QColor &color, QObject *parent) : QObject(parent) {
+OklchColor::OklchColor(const QColor &color, QObject *parent) : OklchColor(parent) {
     setColor(color);
 }
 
-QColor OklchColor::color() const {
-    return toQColor(m_lightness, m_chroma, m_hue, m_alpha);
+qreal OklchColor::contrastRatio(OklchColor *other) const {
+    if (!other) return 0.0;
+
+    return worstCaseContrast(color(), other->color());
+}
+
+void OklchColor::setHue(qreal hue) {
+    m_hue = normalizedHue(hue);
 }
 
 void OklchColor::setColor(const QColor &color) {
     if (!color.isValid()) return;
 
-    const QColor extended = color.toExtendedRgb();
-    const Oklch oklch = oklchFromLinearRgb(
-        srgbToLinear(extended.redF()), srgbToLinear(extended.greenF()),
-        srgbToLinear(extended.blueF()), extended.alphaF());
-    assign(oklch.lightness, oklch.chroma, oklch.hue, oklch.alpha);
-}
+    Oklch oklch = oklchFromColor(color);
 
-qreal OklchColor::lightness() const { return m_lightness; }
-
-void OklchColor::setLightness(qreal lightness) {
-    assign(lightness, m_chroma, m_hue, m_alpha);
-}
-
-qreal OklchColor::chroma() const { return m_chroma; }
-
-void OklchColor::setChroma(qreal chroma) {
-    assign(m_lightness, chroma, m_hue, m_alpha);
-}
-
-qreal OklchColor::hue() const { return m_hue; }
-
-void OklchColor::setHue(qreal hue) {
-    assign(m_lightness, m_chroma, hue, m_alpha);
-}
-
-qreal OklchColor::alpha() const { return m_alpha; }
-
-void OklchColor::setAlpha(qreal alpha) {
-    assign(m_lightness, m_chroma, m_hue, alpha);
-}
-
-void OklchColor::assign(qreal lightness, qreal chroma, qreal hue, qreal alpha) {
-    lightness = std::clamp(lightness, 0.0, 1.0);
-    chroma = std::max(chroma, 0.0);
-    hue = normalizedHue(hue);
-    alpha = std::clamp(alpha, 0.0, 1.0);
-
-    bool changed = false;
-
-    if (m_lightness != lightness) {
-        m_lightness = lightness;
-        emit lightnessChanged();
-        changed = true;
-    }
-
-    if (m_chroma != chroma) {
-        m_chroma = chroma;
-        emit chromaChanged();
-        changed = true;
-    }
-
-    if (m_hue != hue) {
-        m_hue = hue;
-        emit hueChanged();
-        changed = true;
-    }
-
-    if (m_alpha != alpha) {
-        m_alpha = alpha;
-        emit alphaChanged();
-        changed = true;
-    }
-
-    if (changed) emit colorChanged();
+    QScopedPropertyUpdateGroup group;
+    m_lightness = oklch.lightness;
+    m_chroma = oklch.chroma;
+    m_hue = oklch.hue;
+    m_alpha = oklch.alpha;
 }

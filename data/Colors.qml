@@ -1,18 +1,32 @@
 pragma Singleton
 
+import KiriPlugin
 import QtQuick
 import Quickshell
 import qs.services
 
 Singleton {
+    id: root
+
+    property alias palette: _palette
+
     readonly property real accentHue: Config.data.style.colors.accentHue / 360
     readonly property real accentSaturation: Config.data.style.colors.accentSaturation
     readonly property real accentLightness: Config.data.style.colors.accentLightness
     readonly property color accent: Qt.hsla(accentHue, accentSaturation, accentLightness, 1)
 
-    readonly property color text: Qt.hsla(0, 0, 0.95, 1)
-    readonly property color secondaryText: Qt.darker(text, 1.3)
-    readonly property color disabledText: Qt.darker(text, 1.5)
+    ColorPalette {
+        id: _palette
+        seed: root.accent
+        tintStrength: Config.data.style.glass.tintBase
+        strongTintStrength: Config.data.style.glass.tintStrong
+        baseLightness: Config.data.style.glass.brightness
+        glassBorderOpacity: Config.data.style.glass.borderOpacity
+    }
+
+    readonly property color text: palette.onGlass
+    readonly property color secondaryText: palette.secondaryOnGlass
+    readonly property color disabledText: palette.disabledOnGlass
 
     readonly property color error: Qt.hsla(0, 0.8, 0.5, 1)
 
@@ -20,10 +34,12 @@ Singleton {
     readonly property real glassOpacity: Config.data.style.glass.opacity
     readonly property color baseShield: Qt.rgba(glassBrightness, glassBrightness, glassBrightness, glassOpacity)
     readonly property real shieldTint: Config.data.style.glass.tintBase
-    readonly property color shield: createAccentShield(shieldTint)
+    // readonly property color shield: createAccentShield(shieldTint)
+    readonly property color shield: palette.glassBackground
     readonly property color subShield: createSubShield(shield)
     readonly property real accentShieldTint: Config.data.style.glass.tintStrong
-    readonly property color accentShield: createAccentShield(accentShieldTint)
+    // readonly property color accentShield: createAccentShield(accentShieldTint)
+    readonly property color accentShield: palette.accentGlassBackground
     readonly property color accentSubShield: createSubShield(accentShield)
 
     readonly property real glassBorderOpacity: 0.5
@@ -50,7 +66,8 @@ Singleton {
     }
 
     function createGlassBorder(shield: color): color {
-        return Qt.alpha(Qt.lighter(shield, 2.5), shield.a * glassBorderOpacity);
+        void palette.glassBorderOpacity;
+        return palette.glassBorder(shield);
     }
 
     function blendColor(c1: color, c2: color, ratio: real): color {
