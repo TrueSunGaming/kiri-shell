@@ -23,8 +23,8 @@ Text {
     }
 
     color: Colors.text
-    style: Text.Raised
-    styleColor: Qt.alpha("black", 0.7)
+    // style: Text.Raised
+    // styleColor: Qt.alpha("black", 0.7)
 
     font {
         family: Fonts.defaultFont.font.family
