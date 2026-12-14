@@ -104,6 +104,17 @@ qreal shortestHueDelta(qreal from, qreal to) {
 }
 
 void aimState(ColorSpring::State &state, const Oklch &target) {
+    if (target.alpha <= 0.0) {
+        state.targetLightness = state.lightness;
+        state.targetChroma = state.chroma;
+        state.targetHue = state.hue;
+        state.targetAlpha = target.alpha;
+        state.lightnessVelocity = 0.0;
+        state.chromaVelocity = 0.0;
+        state.hueVelocity = 0.0;
+        return;
+    }
+
     state.targetLightness = target.lightness;
     state.targetChroma = target.chroma;
     state.targetAlpha = target.alpha;
@@ -121,10 +132,21 @@ void aimState(ColorSpring::State &state, const Oklch &target) {
 }
 
 void retargetState(ColorSpring::State &state, const QColor &from, const QColor &to) {
+    const Oklch end = oklchFromColor(to);
+
     if (!state.initialized || !colorsMatch(state.lastColor, from))
         placeState(state, from);
 
-    aimState(state, oklchFromColor(to));
+    if (state.alpha <= 0.0) {
+        state.lightness = end.lightness;
+        state.chroma = end.chroma;
+        state.hue = end.hue / 360.0;
+        state.lightnessVelocity = 0.0;
+        state.chromaVelocity = 0.0;
+        state.hueVelocity = 0.0;
+    }
+
+    aimState(state, end);
 }
 
 bool isColorAction(const QQuickStateAction &action) {
