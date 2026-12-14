@@ -1,3 +1,4 @@
+import KiriPlugin
 import QtQuick
 import Quickshell.Widgets
 import qs.data
@@ -17,15 +18,13 @@ WrapperRectangle {
     topMargin: Sizing.relative(leftMargin, -1.5)
     bottomMargin: topMargin
 
-    property real bgOpacity: 0.24 + (pressed ? 0.24 : (hovered ? 0.18 : 0))
+    color: pressed ? Colors.palette.buttonActive : (hovered ? Colors.palette.buttonHover : Colors.palette.accentDark)
 
-    Behavior on bgOpacity {
-        Spring {
-            damping: 1
+    Behavior on color {
+        ColorSpring {
+            Spring {}
         }
     }
-
-    color: Qt.alpha(Colors.accent, bgOpacity)
 
     HoverHandler {
         id: hover

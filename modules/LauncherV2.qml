@@ -256,9 +256,7 @@ PanelWindow {
 
         Behavior on color {
             ColorSpring {
-                Spring {
-                    damping: 1
-                }
+                Spring {}
             }
         }
 
@@ -298,7 +296,7 @@ PanelWindow {
                     Layout.preferredWidth: 0
                     text: launcherItem.name
                     font.pixelSize: Sizing.sizeL
-                    bold: launcherItem.selected
+                    // bold: launcherItem.selected
                     elide: Text.ElideRight
                     color: Colors.palette.onColor(launcherItem.color)
                 }

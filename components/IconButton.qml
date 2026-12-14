@@ -1,3 +1,4 @@
+import KiriPlugin
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -12,23 +13,21 @@ WrapperRectangle {
     property string iconName
     property real iconSize: Sizing.sizeXXL
 
-    property real bgOpacity: tapHandler.pressed ? 0.18 : hoverHandler.hovered ? 0.12 : 0
-
-    Behavior on bgOpacity {
-        Spring {
-            damping: 1
-        }
-    }
-
     margin: Sizing.relative(iconSize, -4)
     radius: Sizing.relative(margin, 2)
-    color: Qt.alpha(Colors.accent, bgOpacity)
+    color: tapHandler.pressed ? Colors.palette.transparentButtonActive : (hoverHandler.hovered ? Colors.palette.transparentButtonHover : "transparent")
+
+    Behavior on color {
+        ColorSpring {
+            Spring {}
+        }
+    }
 
     MaterialIcon {
         id: icon
         iconName: root.iconName
         implicitSize: root.iconSize
-        text.color: root.enabled ? Colors.text : Colors.disabledText
+        text.color: root.enabled ? Colors.palette.onColor(root.color) : Colors.palette.disabledOnColor(root.color)
     }
 
     HoverHandler {
