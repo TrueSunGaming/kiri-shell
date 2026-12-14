@@ -111,6 +111,8 @@ qreal worstCaseContrast(const QColor &first, const QColor &second) {
 }
 
 QColor onColorFor(const QColor &background) {
+    if (background.alphaF() <= 0.0) return QColor(Qt::white);
+
     const qreal againstBlack = worstCaseContrast(QColor(Qt::black), background);
     const qreal againstWhite = worstCaseContrast(QColor(Qt::white), background);
     return againstBlack >= againstWhite ? QColor(Qt::black) : QColor(Qt::white);
