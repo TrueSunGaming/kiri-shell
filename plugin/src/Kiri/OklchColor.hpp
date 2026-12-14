@@ -31,9 +31,15 @@ class OklchColor : public QObject {
     BINDABLE_PROP_RO(OklchColor, QColor, TRIV, secondaryOnColor);
     BINDABLE_PROP_RO(OklchColor, QColor, TRIV, disabledOnColor);
 
+    BINDABLE_PROP_RO(OklchColor, QColor, TRIV, hoverColor);
+    BINDABLE_PROP_RO(OklchColor, QColor, TRIV, activeColor);
+
 public:
     explicit OklchColor(QObject *parent = nullptr);
     explicit OklchColor(const QColor &color, QObject *parent = nullptr);
 
     Q_INVOKABLE qreal contrastRatio(OklchColor *other) const;
+    Q_INVOKABLE QColor lerpLightness(qreal goal, qreal amount) const;
+    Q_INVOKABLE QColor lighten(qreal amount) const;
+    Q_INVOKABLE QColor darken(qreal amount) const;
 };

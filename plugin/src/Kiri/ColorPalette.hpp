@@ -20,12 +20,22 @@ class ColorPalette : public QObject {
     BINDABLE_PROP_RW(ColorPalette, qreal, TRIV, glassBorderOpacity, ZERO_ONE, setGlassBorderOpacity);
 
     BINDABLE_PROP_RO(ColorPalette, qreal, TRIV, hue);
+
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accent);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accentDark);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accentLight);
+
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, glassBackground);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, onGlass);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, secondaryOnGlass);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, disabledOnGlass);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accentGlassBackground);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, onAccentGlass);
+
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, buttonHover);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, buttonActive);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, transparentButtonHover);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, transparentButtonActive);
 
 public:
     explicit ColorPalette(QObject *parent = nullptr);
@@ -38,8 +48,10 @@ public:
     Q_INVOKABLE QColor disabledOnColor(QColor color) const;
 
 private:
+    void setAccentBindings();
     void setGlassBindings();
     void setOnBindings();
+    void setButtonBindings();
 
     OklchColor m_oklchSeed;
 };

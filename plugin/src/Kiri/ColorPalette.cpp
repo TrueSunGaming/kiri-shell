@@ -2,11 +2,15 @@
 
 #include <cmath>
 
+#include "OklchColor.hpp"
+
 ColorPalette::ColorPalette(QObject *parent) : QObject(parent) {
     m_seed.setBinding([this] { return m_oklchSeed.color(); });
     m_hue.setBinding([this] { return m_oklchSeed.hue(); });
+    setAccentBindings();
     setGlassBindings();
     setOnBindings();
+    setButtonBindings();
 }
 
 ColorPalette::ColorPalette(const QColor &seed, QObject *parent) : ColorPalette(parent) {
@@ -18,6 +22,24 @@ QColor ColorPalette::tintedGlass(qreal tintStrength) const {
                         tintStrength * m_oklchSeed.chroma(),
                         m_oklchSeed.hue(),
                         0.7);
+}
+
+void ColorPalette::setAccentBindings() {
+    m_accent.setBinding([this] {
+        return QColor(QColor(m_seed).rgb());
+    });
+
+    m_accentDark.setBinding([this] {
+        return oklchToColor(std::lerp(m_oklchSeed.lightness(), 0.0, 0.4),
+                            m_oklchSeed.chroma(),
+                            m_oklchSeed.hue());
+    });
+
+    m_accentLight.setBinding([this] {
+        return oklchToColor(std::lerp(m_oklchSeed.lightness(), 1.0, 0.4),
+                            m_oklchSeed.chroma(),
+                            m_oklchSeed.hue());
+    });
 }
 
 void ColorPalette::setGlassBindings() {
@@ -45,6 +67,28 @@ void ColorPalette::setOnBindings() {
 
     m_onAccentGlass.setBinding([this] {
         return onColor(m_accentGlassBackground);
+    });
+}
+
+void ColorPalette::setButtonBindings() {
+    m_buttonHover.setBinding([this] {
+        return OklchColor(m_accentDark).hoverColor();
+    });
+
+    m_buttonActive.setBinding([this] {
+        return OklchColor(m_accentDark).activeColor();
+    });
+
+    m_transparentButtonHover.setBinding([this] {
+        OklchColor color(m_accentDark);
+        color.setAlpha(0.7);
+        return color.hoverColor();
+    });
+
+    m_transparentButtonActive.setBinding([this] {
+        OklchColor color(m_accentDark);
+        color.setAlpha(0.7);
+        return color.activeColor();
     });
 }
 

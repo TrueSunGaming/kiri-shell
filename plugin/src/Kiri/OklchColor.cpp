@@ -172,9 +172,13 @@ OklchColor::OklchColor(QObject *parent) : QObject(parent) {
                             m_hue.value(),
                             m_alpha.value());
     });
+
     m_onColor.setBinding([this] { return onColorFor(m_color); });
     m_secondaryOnColor.setBinding([this] { return emphasisColorFor(m_color, SecondaryOnEmphasis); });
     m_disabledOnColor.setBinding([this] { return emphasisColorFor(m_color, DisabledOnEmphasis); });
+
+    m_hoverColor.setBinding([this] { return lighten(0.08); });
+    m_activeColor.setBinding([this] { return darken(0.08); });
 }
 
 OklchColor::OklchColor(const QColor &color, QObject *parent) : OklchColor(parent) {
@@ -201,4 +205,19 @@ void OklchColor::setColor(const QColor &color) {
     m_chroma = oklch.chroma;
     m_hue = oklch.hue;
     m_alpha = oklch.alpha;
+}
+
+QColor OklchColor::lerpLightness(qreal goal, qreal amount) const {
+    return oklchToColor(std::lerp(m_lightness, goal, amount),
+                        m_chroma,
+                        m_hue,
+                        m_alpha);
+}
+
+QColor OklchColor::lighten(qreal amount) const {
+    return lerpLightness(1.0, amount);
+}
+
+QColor OklchColor::darken(qreal amount) const {
+    return lerpLightness(0.0, amount);
 }
