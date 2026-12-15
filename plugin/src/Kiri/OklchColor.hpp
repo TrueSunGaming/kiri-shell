@@ -33,6 +33,7 @@ class OklchColor : public QObject {
 
     BINDABLE_PROP_RO(OklchColor, QColor, TRIV, hoverColor);
     BINDABLE_PROP_RO(OklchColor, QColor, TRIV, activeColor);
+    BINDABLE_PROP_RO(OklchColor, QColor, TRIV, focusColor);
 
 public:
     explicit OklchColor(QObject *parent = nullptr);

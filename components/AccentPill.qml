@@ -18,7 +18,15 @@ WrapperRectangle {
     topMargin: Sizing.relative(leftMargin, -1.5)
     bottomMargin: topMargin
 
-    color: pressed ? Colors.palette.buttonActive : (hovered ? Colors.palette.buttonHover : Colors.palette.accentDark)
+    ColorState {
+        id: colorState
+        preset: ColorState.Button
+        palette: Colors.palette
+        active: root.pressed
+        hover: root.hovered
+    }
+
+    color: colorState.currentColor
 
     Behavior on color {
         ColorSpring {

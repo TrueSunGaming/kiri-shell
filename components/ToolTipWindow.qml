@@ -45,7 +45,7 @@ PopupWindow {
 
             StyleText {
                 text: root.text
-                color: Colors.secondaryText
+                color: Colors.palette.secondaryOnColor(content.color)
             }
         }
     }

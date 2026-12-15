@@ -15,7 +15,16 @@ WrapperRectangle {
 
     margin: Sizing.relative(iconSize, -4)
     radius: Sizing.relative(margin, 2)
-    color: tapHandler.pressed ? Colors.palette.transparentButtonActive : (hoverHandler.hovered ? Colors.palette.transparentButtonHover : "transparent")
+
+    ColorState {
+        id: colorState
+        preset: ColorState.TransparentButton
+        palette: Colors.palette
+        hover: hoverHandler.hovered
+        active: tapHandler.pressed
+    }
+
+    color: colorState.currentColor
 
     Behavior on color {
         ColorSpring {

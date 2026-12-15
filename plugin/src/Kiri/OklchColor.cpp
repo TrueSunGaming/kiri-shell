@@ -179,6 +179,7 @@ OklchColor::OklchColor(QObject *parent) : QObject(parent) {
 
     m_hoverColor.setBinding([this] { return lighten(0.08); });
     m_activeColor.setBinding([this] { return darken(0.08); });
+    m_focusColor.setBinding([this] { return lighten(0.16); });
 }
 
 OklchColor::OklchColor(const QColor &color, QObject *parent) : OklchColor(parent) {

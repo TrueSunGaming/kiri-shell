@@ -30,15 +30,11 @@ void ColorPalette::setAccentBindings() {
     });
 
     m_accentDark.setBinding([this] {
-        return oklchToColor(std::lerp(m_oklchSeed.lightness(), 0.0, 0.4),
-                            m_oklchSeed.chroma(),
-                            m_oklchSeed.hue());
+        return QColor(m_oklchSeed.darken(0.4).rgb());
     });
 
     m_accentLight.setBinding([this] {
-        return oklchToColor(std::lerp(m_oklchSeed.lightness(), 1.0, 0.4),
-                            m_oklchSeed.chroma(),
-                            m_oklchSeed.hue());
+        return QColor(m_oklchSeed.lighten(0.4).rgb());
     });
 }
 
@@ -74,9 +70,11 @@ void ColorPalette::setButtonBindings() {
     m_buttonHover.setBinding([this] {
         return OklchColor(m_accentDark).hoverColor();
     });
-
     m_buttonActive.setBinding([this] {
         return OklchColor(m_accentDark).activeColor();
+    });
+    m_buttonFocus.setBinding([this] {
+        return OklchColor(m_accentDark).focusColor();
     });
 
     m_transparentButtonHover.setBinding([this] {
@@ -84,11 +82,15 @@ void ColorPalette::setButtonBindings() {
         color.setAlpha(0.7);
         return color.hoverColor();
     });
-
     m_transparentButtonActive.setBinding([this] {
         OklchColor color(m_accentDark);
         color.setAlpha(0.7);
         return color.activeColor();
+    });
+    m_transparentButtonFocus.setBinding([this] {
+        OklchColor color(m_accentDark);
+        color.setAlpha(0.7);
+        return color.focusColor();
     });
 }
 

@@ -34,8 +34,10 @@ class ColorPalette : public QObject {
 
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, buttonHover);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, buttonActive);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, buttonFocus);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, transparentButtonHover);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, transparentButtonActive);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, transparentButtonFocus);
 
 public:
     explicit ColorPalette(QObject *parent = nullptr);

@@ -1,3 +1,4 @@
+import KiriPlugin
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -341,13 +342,23 @@ PanelWindow {
                 root.selectedItem = null;
         }
 
-        Behavior on bgOpacity {
-            Spring {
-                damping: 1
+        ColorState {
+            id: colorState
+            preset: ColorState.TransparentButton
+            palette: Colors.palette
+            hover: hoverHandler.hovered
+            active: tapHandler.pressed
+            focus: menuBarItem.selected || menuBarItem.popupOpen
+        }
+
+        color: colorState.currentColor
+
+        Behavior on color {
+            ColorSpring {
+                Spring {}
             }
         }
 
-        color: Qt.alpha(Colors.accent, bgOpacity)
         leftMargin: Sizing.sizeXXS
         rightMargin: leftMargin
         radius: leftMargin
@@ -358,6 +369,7 @@ PanelWindow {
         }
 
         TapHandler {
+            id: tapHandler
             enabled: menuBarItem.selectable || menuBarItem.tappable
             gesturePolicy: TapHandler.ReleaseWithinBounds
             onTapped: {
