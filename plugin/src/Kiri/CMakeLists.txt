@@ -14,3 +14,5 @@ qt_add_qml_module(KiriQsPlugin
         qt_macros.hpp
 )
 link_qt(KiriQsPlugin)
+
+add_subdirectory(Controls)
