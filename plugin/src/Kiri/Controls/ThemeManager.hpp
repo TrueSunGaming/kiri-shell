@@ -20,8 +20,6 @@ class ThemeManager : public QObject {
     BINDABLE_PROP_RW(ThemeManager, QString, TRIV, current, TRIV, setCurrent);
 
 public:
-    explicit ThemeManager(QObject *parent = nullptr);
-
     static ThemeManager *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static ThemeManager *instance();
 
@@ -33,6 +31,8 @@ signals:
     void themesChanged();
 
 private:
+    explicit ThemeManager(QObject *parent = nullptr);
+
     static inline ThemeManager *s_instance = nullptr;
 
     struct Entry {
