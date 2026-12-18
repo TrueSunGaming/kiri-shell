@@ -81,6 +81,16 @@ StandardMenuBarPopup {
         required property PwNode node
         readonly property PwNodeAudio nodeAudio: node.audio
 
+        readonly property bool hasLink: {
+            for (const i of Pipewire.linkGroups.values) {
+                if (i.source == nodeDisplay.node || i.target == nodeDisplay.node)
+                    return true;
+            }
+            return false;
+        }
+
+        visible: hasLink
+
         StyleText {
             Layout.preferredWidth: sinkData.width
 
