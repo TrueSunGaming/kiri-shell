@@ -85,7 +85,7 @@ StandardMenuBarPopup {
             Layout.preferredWidth: sinkData.width
 
             bold: true
-            text: (nodeDisplay.node.isStream ? Audio.getNodeToplevel(modelData)?.title ?? null : null) ?? Audio.getNodeName(nodeDisplay.node)
+            text: Audio.getNodeName(nodeDisplay.node)
             elide: Text.ElideMiddle
             color: Audio.sink == nodeDisplay.node ? Colors.accent : Colors.text
         }
