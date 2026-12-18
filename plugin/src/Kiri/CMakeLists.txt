@@ -7,8 +7,6 @@ qt_add_qml_module(KiriQsPlugin
         ColorSpring.cpp
         ColorState.hpp
         ColorState.cpp
-        hello.hpp
-        hello.cpp
         OklchColor.hpp
         OklchColor.cpp
         qt_macros.hpp

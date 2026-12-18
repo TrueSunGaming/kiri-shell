@@ -4,7 +4,6 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
-import KiriPlugin
 import qs.modules
 import qs.components
 import qs.services
@@ -50,8 +49,6 @@ ShellRoot {
             }
         }
     }
-
-    Hello {}
 
     IpcHandler {
         target: "launcher"
