@@ -10,7 +10,16 @@ Rectangle {
     property Item content
     property bool enabled: true
     property real margin: 0
+    property real topMargin: -1
+    property real bottomMargin: -1
+    property real leftMargin: -1
+    property real rightMargin: -1
     property bool transparent: false
+
+    readonly property real _topMargin: topMargin >= 0 ? topMargin : margin
+    readonly property real _bottomMargin: bottomMargin >= 0 ? bottomMargin : margin
+    readonly property real _leftMargin: leftMargin >= 0 ? leftMargin : margin
+    readonly property real _rightMargin: rightMargin >= 0 ? rightMargin : margin
 
     readonly property ControlTheme theme: ThemeManager.currentTheme
 
@@ -26,7 +35,7 @@ Rectangle {
     }
 
     color: colorState.currentColor
-    readonly property color onColor: !enabled ? theme.palette?.onColor(color) : theme.palette?.disabledOnColor(color)
+    readonly property color onColor: enabled ? OklchUtil.onColor(color) : OklchUtil.disabledOnColor(color)
 
     Behavior on color {
         ColorSpring {}
@@ -43,13 +52,17 @@ Rectangle {
         enabled: root.enabled
     }
 
-    implicitWidth: contentWrapper.implicitWidth + margin * 2
-    implicitHeight: contentWrapper.implicitHeight + margin * 2
+    implicitWidth: contentWrapper.implicitWidth + _leftMargin + _rightMargin
+    implicitHeight: contentWrapper.implicitHeight + _topMargin + _bottomMargin
 
     Item {
         id: contentWrapper
 
-        anchors.centerIn: parent
+        anchors.fill: parent
+        anchors.topMargin: root._topMargin
+        anchors.bottomMargin: root._bottomMargin
+        anchors.leftMargin: root._leftMargin
+        anchors.rightMargin: root._rightMargin
 
         implicitWidth: root.content.implicitWidth
         implicitHeight: root.content.implicitHeight

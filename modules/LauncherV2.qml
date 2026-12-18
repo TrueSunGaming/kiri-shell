@@ -255,9 +255,7 @@ PanelWindow {
         property real tint: selected ? Colors.accentShieldTint : Colors.shieldTint
 
         Behavior on color {
-            ColorSpring {
-                Spring {}
-            }
+            ColorSpring {}
         }
 
         color: selected ? Colors.accentShield : Colors.shield
@@ -298,7 +296,7 @@ PanelWindow {
                     font.pixelSize: Sizing.sizeL
                     // bold: launcherItem.selected
                     elide: Text.ElideRight
-                    color: Colors.palette.onColor(launcherItem.color)
+                    color: OklchUtil.onColor(launcherItem.color)
                 }
 
                 StyleText {
@@ -306,7 +304,7 @@ PanelWindow {
                     Layout.horizontalStretchFactor: 1
                     Layout.preferredWidth: 0
                     text: launcherItem.description
-                    color: Colors.palette.secondaryOnColor(launcherItem.color)
+                    color: OklchUtil.secondaryOnColor(launcherItem.color)
                     italic: true
                     elide: Text.ElideRight
                     visible: text != ""

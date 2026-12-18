@@ -9,6 +9,8 @@ qt_add_qml_module(KiriQsPlugin
         ColorState.cpp
         OklchColor.hpp
         OklchColor.cpp
+        OklchUtil.hpp
+        OklchUtil.cpp
         qt_macros.hpp
 )
 link_qt(KiriQsPlugin)

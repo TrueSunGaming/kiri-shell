@@ -33,9 +33,9 @@ Singleton {
         Component.onCompleted: makeCurrent()
     }
 
-    readonly property color text: palette.onGlass
-    readonly property color secondaryText: palette.secondaryOnGlass
-    readonly property color disabledText: palette.disabledOnGlass
+    readonly property color text: OklchUtil.onColor(palette.glassBackground)
+    readonly property color secondaryText: OklchUtil.secondaryOnColor(palette.glassBackground)
+    readonly property color disabledText: OklchUtil.disabledOnColor(palette.glassBackground)
 
     readonly property color error: Qt.hsla(0, 0.8, 0.5, 1)
 

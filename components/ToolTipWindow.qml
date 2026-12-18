@@ -1,3 +1,4 @@
+import KiriPlugin
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -45,7 +46,7 @@ PopupWindow {
 
             StyleText {
                 text: root.text
-                color: Colors.palette.secondaryOnColor(content.color)
+                color: OklchUtil.secondaryOnColor(content.color)
             }
         }
     }

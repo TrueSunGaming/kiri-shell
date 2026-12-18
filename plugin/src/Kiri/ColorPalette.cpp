@@ -9,8 +9,6 @@ ColorPalette::ColorPalette(QObject *parent) : QObject(parent) {
     m_hue.setBinding([this] { return m_oklchSeed.hue(); });
     setAccentBindings();
     setGlassBindings();
-    setOnBindings();
-    setButtonBindings();
 }
 
 ColorPalette::ColorPalette(const QColor &seed, QObject *parent) : ColorPalette(parent) {
@@ -48,71 +46,14 @@ void ColorPalette::setGlassBindings() {
     });
 }
 
-void ColorPalette::setOnBindings() {
-    m_onGlass.setBinding([this] {
-        return onColor(m_glassBackground);
-    });
-
-    m_secondaryOnGlass.setBinding([this] {
-        return secondaryOnColor(m_glassBackground);
-    });
-
-    m_disabledOnGlass.setBinding([this] {
-        return disabledOnColor(m_glassBackground);
-    });
-
-    m_onAccentGlass.setBinding([this] {
-        return onColor(m_accentGlassBackground);
-    });
-}
-
-void ColorPalette::setButtonBindings() {
-    m_buttonHover.setBinding([this] {
-        return OklchColor(m_accentDark).hoverColor();
-    });
-    m_buttonActive.setBinding([this] {
-        return OklchColor(m_accentDark).activeColor();
-    });
-    m_buttonFocus.setBinding([this] {
-        return OklchColor(m_accentDark).focusColor();
-    });
-
-    m_transparentButtonHover.setBinding([this] {
-        OklchColor color(m_accentDark);
-        color.setAlpha(0.7);
-        return color.hoverColor();
-    });
-    m_transparentButtonActive.setBinding([this] {
-        OklchColor color(m_accentDark);
-        color.setAlpha(0.7);
-        return color.activeColor();
-    });
-    m_transparentButtonFocus.setBinding([this] {
-        OklchColor color(m_accentDark);
-        color.setAlpha(0.7);
-        return color.focusColor();
-    });
-}
-
 void ColorPalette::setSeed(const QColor &seed) {
     m_oklchSeed.setColor(QColor(seed.rgb()));
 }
 
 QColor ColorPalette::glassBorder(QColor glass) const {
-    OklchColor oklch(glass);
-    oklch.setLightness(std::lerp(oklch.lightness(), 1.0, 0.5));
-    oklch.setAlpha(oklch.alpha() * m_glassBorderOpacity);
-    return oklch.color();
-}
-
-QColor ColorPalette::onColor(QColor color) const {
-    return OklchColor(color).onColor();
-}
-
-QColor ColorPalette::secondaryOnColor(QColor color) const {
-    return OklchColor(color).secondaryOnColor();
-}
-
-QColor ColorPalette::disabledOnColor(QColor color) const {
-    return OklchColor(color).disabledOnColor();
+    const Oklch oklch = oklchFromColor(glass);
+    return oklchToColor(std::lerp(oklch.lightness, 1.0, 0.5),
+                        oklch.chroma,
+                        oklch.hue,
+                        oklch.alpha * m_glassBorderOpacity);
 }

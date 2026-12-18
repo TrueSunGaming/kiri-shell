@@ -8,7 +8,6 @@ import qs.data
 ThemeButton {
     id: root
 
-    property bool enabled: true
     property string iconName
     property real iconSize: Sizing.sizeXXL
 

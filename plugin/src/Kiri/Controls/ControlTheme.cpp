@@ -1,14 +1,15 @@
 #include "ControlTheme.hpp"
 
+#include "../OklchUtil.hpp"
 #include "ThemeManager.hpp"
 
-#define COLOR_VARIANTS_DEF(name, Name)                                                          \
-    m_on##Name.setBinding([this] { return OklchColor(m_##name).onColor(); });                   \
-    m_secondaryOn##Name.setBinding([this] { return OklchColor(m_##name).secondaryOnColor(); }); \
-    m_disabledOn##Name.setBinding([this] { return OklchColor(m_##name).disabledOnColor(); });   \
-    m_##name##Hover.setBinding([this] { return OklchColor(m_##name).hoverColor(); });           \
-    m_##name##Active.setBinding([this] { return OklchColor(m_##name).activeColor(); });         \
-    m_##name##Focus.setBinding([this] { return OklchColor(m_##name).focusColor(); });
+#define COLOR_VARIANTS_DEF(name, Name)                                                        \
+    m_on##Name.setBinding([this] { return OklchUtil::onColor(m_##name); });                   \
+    m_secondaryOn##Name.setBinding([this] { return OklchUtil::secondaryOnColor(m_##name); }); \
+    m_disabledOn##Name.setBinding([this] { return OklchUtil::disabledOnColor(m_##name); });   \
+    m_##name##Hover.setBinding([this] { return OklchUtil::hoverColor(m_##name); });           \
+    m_##name##Active.setBinding([this] { return OklchUtil::activeColor(m_##name); });         \
+    m_##name##Focus.setBinding([this] { return OklchUtil::focusColor(m_##name); });
 
 ControlTheme::ControlTheme(QObject *parent) : QObject(parent) {
     m_accentBg.setBinding([this] {

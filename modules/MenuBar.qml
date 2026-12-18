@@ -1,4 +1,5 @@
 import KiriPlugin
+import KiriPlugin.Controls
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -344,8 +345,10 @@ PanelWindow {
 
         ColorState {
             id: colorState
-            preset: ColorState.TransparentButton
-            palette: Colors.palette
+            baseColor: "transparent"
+            hoverColor: ThemeManager.currentTheme.accentBgHover
+            activeColor: ThemeManager.currentTheme.accentBgActive
+            focusColor: ThemeManager.currentTheme.accentBgFocus
             hover: hoverHandler.hovered
             active: tapHandler.pressed
             focus: menuBarItem.selected || menuBarItem.popupOpen
@@ -354,9 +357,7 @@ PanelWindow {
         color: colorState.currentColor
 
         Behavior on color {
-            ColorSpring {
-                Spring {}
-            }
+            ColorSpring {}
         }
 
         leftMargin: Sizing.sizeXXS
