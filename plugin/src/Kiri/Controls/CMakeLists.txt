@@ -1,7 +1,7 @@
 qt_add_qml_module(KiriControls
     URI KiriPlugin.Controls
     QML_FILES
-        Button.qml
+        ThemeButton.qml
     SOURCES
         ControlTheme.hpp
         ControlTheme.cpp

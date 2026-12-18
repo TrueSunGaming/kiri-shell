@@ -18,6 +18,7 @@ class ThemeManager : public QObject {
     QML_SINGLETON
 
     BINDABLE_PROP_RW(ThemeManager, QString, TRIV, current, TRIV, setCurrent);
+    BINDABLE_PROP_RO(ThemeManager, ControlTheme *, TRIV, currentTheme);
 
 public:
     static ThemeManager *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
@@ -42,4 +43,6 @@ private:
     };
 
     QHash<QString, Entry> m_themes;
+    QProperty<int> m_themeUpdateTrigger;
+    ControlTheme *m_themeFallback = new ControlTheme(this);
 };

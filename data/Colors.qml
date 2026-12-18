@@ -1,6 +1,7 @@
 pragma Singleton
 
 import KiriPlugin
+import KiriPlugin.Controls
 import QtQuick
 import Quickshell
 import qs.services
@@ -22,6 +23,14 @@ Singleton {
         strongTintStrength: Config.data.style.glass.tintStrong
         baseLightness: Config.data.style.glass.brightness
         glassBorderOpacity: Config.data.style.glass.borderOpacity
+    }
+
+    ControlTheme {
+        name: "default"
+
+        palette: _palette
+
+        Component.onCompleted: makeCurrent()
     }
 
     readonly property color text: palette.onGlass

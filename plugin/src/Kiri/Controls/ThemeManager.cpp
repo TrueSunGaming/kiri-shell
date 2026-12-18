@@ -1,6 +1,25 @@
 #include "ThemeManager.hpp"
 
-ThemeManager::ThemeManager(QObject *parent) : QObject(parent) {}
+#include <qlogging.h>
+
+#include <QtLogging>
+
+ThemeManager::ThemeManager(QObject *parent) : QObject(parent) {
+    QObject::connect(this, &ThemeManager::themesChanged, [&]() {
+        qInfo("Themes changed, triggering update");
+        m_themeUpdateTrigger = m_themeUpdateTrigger + 1;
+    });
+
+    m_currentTheme.setBinding([this] {
+        (void)m_themeUpdateTrigger.value();
+
+        ControlTheme *theme = getTheme(m_current);
+        if (!theme) qWarning() << "Current theme" << m_current << "not found. Using fallback" << m_themeFallback;
+        else qInfo() << "Setting current theme" << m_current << theme;
+
+        return theme ? theme : m_themeFallback;
+    });
+}
 
 ThemeManager *ThemeManager::instance() {
     if (!s_instance) s_instance = new ThemeManager();
@@ -21,7 +40,7 @@ ControlTheme *ThemeManager::getTheme(const QString &name) const {
 
 void ThemeManager::registerTheme(const QString &name, ControlTheme *theme) {
     if (!theme) return;
-    if (name.isEmpty()) return;
+    if (name.isEmpty()) return qWarning("Cannot register theme with empty name");
 
     Entry prev = m_themes.value(name);
 
@@ -31,6 +50,7 @@ void ThemeManager::registerTheme(const QString &name, ControlTheme *theme) {
     QJSEngine::setObjectOwnership(theme, QJSEngine::CppOwnership);
     m_themes.insert(name, Entry{theme, originalParent, ownership});
     if (!prev.parent.isNull()) theme->setParent(originalParent);
+    qInfo() << "Registered theme:" << name;
 
     if (prev.theme != theme) emit themesChanged();
 }
