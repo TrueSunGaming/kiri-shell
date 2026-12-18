@@ -19,6 +19,13 @@ struct SpringParameters {
     qreal epsilon;
 };
 
+constexpr SpringParameters DefaultSpringParameters{
+    15.129923 * (1.0 / (0.2 * 0.2)) / 30.0,
+    0.95,
+    1.0,
+    0.01,
+};
+
 SpringParameters parametersOf(const QQuickSpringAnimation &animation) {
     return {animation.spring(), animation.damping(), animation.mass(), animation.epsilon()};
 }
@@ -226,10 +233,8 @@ QAbstractAnimationJob *ColorSpring::transition(QQuickStateActions &actions,
                                                QQmlProperties &modified,
                                                TransitionDirection direction,
                                                QObject *) {
-    QQuickSpringAnimation *animation = m_animation.value();
-    if (!animation) return nullptr;
-
-    const SpringParameters parameters = parametersOf(*animation);
+    const QQuickSpringAnimation *animation = m_animation.value();
+    const SpringParameters parameters = animation ? parametersOf(*animation) : DefaultSpringParameters;
     if (parameters.spring <= 0.0) return nullptr;
 
     const bool backward = direction == Backward;
