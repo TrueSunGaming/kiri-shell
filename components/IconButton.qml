@@ -13,7 +13,7 @@ ThemeButton {
 
     transparent: true
     margin: Sizing.relative(iconSize, -4)
-    radius: Sizing.relative(margin, 2)
+    radius: theme.sizeM
 
     content: MaterialIcon {
         id: icon

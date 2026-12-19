@@ -29,6 +29,8 @@ Singleton {
         name: "default"
 
         palette: _palette
+        fontSize: 12
+        sizeRatio: 1.618
 
         Component.onCompleted: makeCurrent()
     }

@@ -7,21 +7,28 @@ Rectangle {
 
     signal tapped
 
+    property ControlTheme theme: ThemeManager.currentTheme
+
     property Item content
     property bool enabled: true
-    property real margin: 0
-    property real topMargin: -1
-    property real bottomMargin: -1
+    property bool useEnabledOnColor: false
+    property real margin: theme.sizeM
     property real leftMargin: -1
     property real rightMargin: -1
+    property real topMargin: -1
+    property real bottomMargin: -1
     property bool transparent: false
+    property bool pill: false
 
-    readonly property real _topMargin: topMargin >= 0 ? topMargin : margin
-    readonly property real _bottomMargin: bottomMargin >= 0 ? bottomMargin : margin
+    radius: pill ? height / 2 : margin
+
     readonly property real _leftMargin: leftMargin >= 0 ? leftMargin : margin
-    readonly property real _rightMargin: rightMargin >= 0 ? rightMargin : margin
-
-    readonly property ControlTheme theme: ThemeManager.currentTheme
+    readonly property real _rightMargin: rightMargin >= 0 ? rightMargin : (pill ? _leftMargin : margin)
+    readonly property real _topMargin: {
+        void theme.sizeRatio;
+        return topMargin >= 0 ? topMargin : (pill ? theme.relativeSize(_leftMargin, -1.5) : margin);
+    }
+    readonly property real _bottomMargin: bottomMargin >= 0 ? bottomMargin : (pill ? _topMargin : margin)
 
     ColorState {
         id: colorState
@@ -35,7 +42,7 @@ Rectangle {
     }
 
     color: colorState.currentColor
-    readonly property color onColor: enabled ? OklchUtil.onColor(color) : OklchUtil.disabledOnColor(color)
+    readonly property color onColor: (enabled || useEnabledOnColor) ? OklchUtil.onColor(color) : OklchUtil.disabledOnColor(color)
 
     Behavior on color {
         ColorSpring {}

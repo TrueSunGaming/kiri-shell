@@ -9,8 +9,14 @@
 #include "../Color/ColorPalette.hpp"
 #include "../qt_macros.hpp"
 
-#define RO_COLOR(name) BINDABLE_PROP_RO(ControlTheme, QColor, TRIV, name)
-#define RW_COLOR(name, setter) BINDABLE_PROP_RW(ControlTheme, QColor, TRIV, name, TRIV, setter)
+#define RO_PROP(type, name) BINDABLE_PROP_RO(ControlTheme, type, TRIV, name)
+#define RW_PROP(type, name, Name) BINDABLE_PROP_RW(ControlTheme, type, TRIV, name, TRIV, set##Name)
+
+#define RO_REAL(name) RO_PROP(qreal, name)
+#define RW_REAL(name, Name) RW_PROP(qreal, name, Name)
+
+#define RO_COLOR(name) RO_PROP(QColor, name)
+#define RW_COLOR(name, Name) RW_PROP(QColor, name, Name)
 
 #define COLOR_VARIANTS(name, Name) \
     RO_COLOR(on##Name);            \
@@ -24,8 +30,20 @@ class ControlTheme : public QObject {
     Q_OBJECT
     QML_ELEMENT
 
-    BINDABLE_PROP_RW(ControlTheme, QString, TRIV, name, TRIV, setName);
-    BINDABLE_PROP_RW(ControlTheme, ColorPalette *, TRIV, palette, TRIV, setPalette);
+    RW_PROP(QString, name, Name);
+    RW_PROP(ColorPalette *, palette, Palette);
+
+    RW_REAL(fontSize, FontSize);
+    BINDABLE_PROP_INIT_VAL_RW(ControlTheme, qreal, TRIV, sizeRatio, TRIV, setSizeRatio, 1.618);
+
+    RO_REAL(sizeMicro);
+    RO_REAL(sizeXXS);
+    RO_REAL(sizeXS);
+    RO_REAL(sizeS);
+    RO_REAL(sizeM);
+    RO_REAL(sizeL);
+    RO_REAL(sizeXL);
+    RO_REAL(sizeXXL);
 
     RO_COLOR(accentBg);
     COLOR_VARIANTS(accentBg, AccentBg);
@@ -35,8 +53,18 @@ public:
 
     Q_INVOKABLE void registerSelf();
     Q_INVOKABLE void makeCurrent();
+
+    Q_INVOKABLE qreal relativeSize(qreal base, qreal steps) const;
+
+private:
+    void setRelativeSizeBinding(QBindable<qreal> prop, qreal steps);
+    void setRelativeSizeBindings();
 };
 
+#undef RO_PROP
+#undef RW_PROP
+#undef RO_REAL
+#undef RW_REAL
 #undef RO_COLOR
 #undef RW_COLOR
 #undef COLOR_VARIANTS

@@ -9,6 +9,9 @@ AccentPill {
     property url appIcon
     property alias text: textItem
 
+    enabled: false
+    useEnabledOnColor: true
+
     RowLayout {
         spacing: Sizing.sizeMicro
 
@@ -23,6 +26,7 @@ AccentPill {
             id: textItem
             Layout.fillWidth: true
             text: root.appName
+            color: root.onColor
         }
     }
 }

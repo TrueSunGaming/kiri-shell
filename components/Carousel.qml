@@ -86,20 +86,26 @@ Item {
         anchors.right: parent.right
 
         AccentPill {
-            tappable: root.itemCount > 1
+            id: backPill
+
+            enabled: root.itemCount > 1
             onTapped: root.previous()
 
             MaterialIcon {
                 iconName: "keyboard_arrow_left"
+                text.color: backPill.onColor
             }
         }
 
         AccentPill {
-            tappable: root.itemCount > 1
+            id: nextPill
+
+            enabled: root.itemCount > 1
             onTapped: root.next()
 
             MaterialIcon {
                 iconName: "keyboard_arrow_right"
+                text.color: nextPill.onColor
             }
         }
     }
