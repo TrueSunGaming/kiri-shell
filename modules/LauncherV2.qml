@@ -1,4 +1,5 @@
 import KiriPlugin.Color
+import KiriPlugin.Controls
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -240,7 +241,7 @@ PanelWindow {
         }
     }
 
-    component LauncherItem: GlassContainer {
+    component LauncherItem: WrapperRectangle {
         id: launcherItem
 
         required property int index
@@ -252,16 +253,20 @@ PanelWindow {
 
         Layout.fillWidth: true
 
-        property real tint: selected ? Colors.accentShieldTint : Colors.shieldTint
-
         Behavior on color {
             ColorSpring {}
         }
 
-        color: selected ? Colors.accentShield : Colors.shield
-        padding: Sizing.sizeM
+        readonly property ControlTheme theme: ThemeManager.currentTheme
 
-        content: RowLayout {
+        margin: theme.sizeM
+        radius: theme.sizeM
+
+        color: selected ? theme.accentBg : Qt.alpha(theme.secondaryAccentBg, 0.5)
+
+        RowLayout {
+            // anchors.fill: parent
+
             spacing: Sizing.sizeXXS
 
             IconImage {
@@ -284,6 +289,7 @@ PanelWindow {
 
                 iconName: launcherItem.icon
                 implicitSize: Sizing.sizeXL
+                text.color: OklchUtil.onColor(launcherItem.color)
                 visible: launcherItem.materialIcon
             }
 
@@ -295,6 +301,7 @@ PanelWindow {
                     text: launcherItem.name
                     font.pixelSize: Sizing.sizeL
                     // bold: launcherItem.selected
+                    bold: true
                     elide: Text.ElideRight
                     color: OklchUtil.onColor(launcherItem.color)
                 }
