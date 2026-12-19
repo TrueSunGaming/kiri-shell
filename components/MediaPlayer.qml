@@ -1,3 +1,5 @@
+import KiriPlugin.Color
+import KiriPlugin.Controls
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -45,11 +47,30 @@ ColumnLayout {
                 id: trackArt
 
                 anchors.fill: parent
-                source: playerData.trackArtUrl
-                fillMode: Image.PreserveAspectCrop
-                mipmap: true
-                smooth: false
                 visible: false
+
+                Image {
+                    anchors.fill: parent
+                    source: playerData.trackArtUrl
+                    fillMode: Image.PreserveAspectCrop
+                    mipmap: true
+                    smooth: false
+                }
+
+                Rectangle {
+                    id: artBackground
+
+                    anchors.fill: parent
+                    color: ThemeManager.currentTheme.accentBg
+                    z: -1
+
+                    MaterialIcon {
+                        anchors.centerIn: parent
+                        iconName: "music_note_2"
+                        implicitSize: Sizing.relative(artBackground.height, -1)
+                        text.color: OklchUtil.disabledOnColor(artBackground.color)
+                    }
+                }
             }
 
             Rectangle {
@@ -57,9 +78,11 @@ ColumnLayout {
 
                 anchors.fill: parent
                 layer.enabled: true
+                layer.smooth: true
 
                 radius: Sizing.sizeM
-                color: Qt.alpha("white", 0.08)
+                color: "white"
+                visible: false
             }
 
             MultiEffect {
@@ -67,6 +90,8 @@ ColumnLayout {
                 source: trackArt
                 maskEnabled: true
                 maskSource: trackArtMask
+                maskThresholdMin: 0.5
+                maskSpreadAtMin: 1.0
             }
         }
 
