@@ -8,7 +8,7 @@
 #include <QHash>
 #include <QQmlProperty>
 
-#include "qt_macros.hpp"
+#include "../qt_macros.hpp"
 
 class ColorSpring : public QQuickAbstractAnimation {
     Q_OBJECT

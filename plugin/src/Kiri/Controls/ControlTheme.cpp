@@ -1,6 +1,6 @@
 #include "ControlTheme.hpp"
 
-#include "../OklchUtil.hpp"
+#include "../Color/OklchUtil.hpp"
 #include "ThemeManager.hpp"
 
 #define COLOR_VARIANTS_DEF(name, Name)                                                        \

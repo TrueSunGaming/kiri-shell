@@ -6,7 +6,7 @@
 #include <QObject>
 #include <QString>
 
-#include "../ColorPalette.hpp"
+#include "../Color/ColorPalette.hpp"
 #include "../qt_macros.hpp"
 
 #define RO_COLOR(name) BINDABLE_PROP_RO(ControlTheme, QColor, TRIV, name)

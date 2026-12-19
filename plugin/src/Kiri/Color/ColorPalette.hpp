@@ -6,8 +6,8 @@
 #include <QObject>
 #include <QPointer>
 
+#include "../qt_macros.hpp"
 #include "OklchColor.hpp"
-#include "qt_macros.hpp"
 
 class ColorPalette : public QObject {
     Q_OBJECT

@@ -9,4 +9,4 @@ qt_add_qml_module(KiriControls
         ThemeManager.cpp
 )
 link_qt(KiriControls)
-target_link_libraries(KiriControls PRIVATE KiriQsPlugin)
+target_link_libraries(KiriControls PRIVATE KiriQsPlugin KiriColor)

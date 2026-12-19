@@ -1,4 +1,4 @@
-import KiriPlugin
+import KiriPlugin.Color
 import QtQuick
 import QtQuick.Layouts
 import Quickshell

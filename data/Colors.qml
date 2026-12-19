@@ -1,6 +1,6 @@
 pragma Singleton
 
-import KiriPlugin
+import KiriPlugin.Color
 import KiriPlugin.Controls
 import QtQuick
 import Quickshell

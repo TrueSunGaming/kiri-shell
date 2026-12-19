@@ -5,7 +5,7 @@
 #include <QColor>
 #include <QObject>
 
-#include "qt_macros.hpp"
+#include "../qt_macros.hpp"
 
 struct Oklch {
     qreal lightness;
