@@ -14,8 +14,6 @@ class OklchUtil : public QObject {
     QML_SINGLETON
 
 public:
-    explicit OklchUtil(QObject *parent = nullptr);
-
     static OklchUtil *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
     static OklchUtil *instance();
 
@@ -37,5 +35,7 @@ public:
     Q_INVOKABLE static QColor focusColor(const QColor &color);
 
 private:
+    explicit OklchUtil(QObject *parent = nullptr);
+
     static inline OklchUtil *s_instance = nullptr;
 };
