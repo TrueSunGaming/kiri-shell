@@ -9,7 +9,8 @@
     m_disabledOn##Name.setBinding([this] { return OklchUtil::disabledOnColor(m_##name); });   \
     m_##name##Hover.setBinding([this] { return OklchUtil::hoverColor(m_##name); });           \
     m_##name##Active.setBinding([this] { return OklchUtil::activeColor(m_##name); });         \
-    m_##name##Focus.setBinding([this] { return OklchUtil::focusColor(m_##name); });
+    m_##name##Focus.setBinding([this] { return OklchUtil::focusColor(m_##name); });           \
+    m_secondary##Name.setBinding([this] { return OklchUtil::secondaryColor(m_##name); });
 
 ControlTheme::ControlTheme(QObject *parent) : QObject(parent) {
     setRelativeSizeBindings();

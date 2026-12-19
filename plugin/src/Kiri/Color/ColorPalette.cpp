@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "OklchColor.hpp"
+#include "OklchUtil.hpp"
 
 ColorPalette::ColorPalette(QObject *parent) : QObject(parent) {
     m_seed.setBinding([this] { return m_oklchSeed.color(); });
@@ -28,11 +29,15 @@ void ColorPalette::setAccentBindings() {
     });
 
     m_accentDark.setBinding([this] {
-        return QColor(m_oklchSeed.darken(0.4).rgb());
+        return OklchUtil::darken(m_accent, 0.4);
     });
 
     m_accentLight.setBinding([this] {
-        return QColor(m_oklchSeed.lighten(0.4).rgb());
+        return OklchUtil::lighten(m_accent, 0.4);
+    });
+
+    m_secondaryAccent.setBinding([this] {
+        return OklchUtil::secondaryColor(m_accent);
     });
 }
 

@@ -16,6 +16,7 @@ OklchColor::OklchColor(QObject *parent) : QObject(parent) {
     m_hoverColor.setBinding([this] { return OklchUtil::hoverColor(m_color); });
     m_activeColor.setBinding([this] { return OklchUtil::activeColor(m_color); });
     m_focusColor.setBinding([this] { return OklchUtil::focusColor(m_color); });
+    m_secondaryColor.setBinding([this] { return OklchUtil::secondaryColor(m_color); });
 }
 
 OklchColor::OklchColor(const QColor &color, QObject *parent) : OklchColor(parent) {

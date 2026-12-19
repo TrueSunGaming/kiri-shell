@@ -24,7 +24,8 @@
     RO_COLOR(disabledOn##Name);    \
     RO_COLOR(name##Hover);         \
     RO_COLOR(name##Active);        \
-    RO_COLOR(name##Focus);
+    RO_COLOR(name##Focus);         \
+    RO_COLOR(secondary##Name);
 
 class ControlTheme : public QObject {
     Q_OBJECT

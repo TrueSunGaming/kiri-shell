@@ -24,6 +24,7 @@ class ColorPalette : public QObject {
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accent);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accentDark);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accentLight);
+    BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, secondaryAccent);
 
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, glassBackground);
     BINDABLE_PROP_RO(ColorPalette, QColor, TRIV, accentGlassBackground);

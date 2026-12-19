@@ -30,9 +30,15 @@ public:
     Q_INVOKABLE static QColor lighten(const QColor &color, qreal amount);
     Q_INVOKABLE static QColor darken(const QColor &color, qreal amount);
 
+    Q_INVOKABLE static QColor lerpChroma(const QColor &color, qreal goal, qreal amount);
+    Q_INVOKABLE static QColor saturate(const QColor &color, qreal amount);
+    Q_INVOKABLE static QColor desaturate(const QColor &color, qreal amount);
+
     Q_INVOKABLE static QColor hoverColor(const QColor &color);
     Q_INVOKABLE static QColor activeColor(const QColor &color);
     Q_INVOKABLE static QColor focusColor(const QColor &color);
+
+    Q_INVOKABLE static QColor secondaryColor(const QColor &color);
 
 private:
     explicit OklchUtil(QObject *parent = nullptr);

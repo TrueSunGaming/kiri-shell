@@ -226,6 +226,19 @@ QColor OklchUtil::darken(const QColor &color, qreal amount) {
     return lerpLightness(color, 0.0, amount);
 }
 
+QColor OklchUtil::lerpChroma(const QColor &color, qreal goal, qreal amount) {
+    const Oklch oklch = oklchFromColor(color);
+    return oklchToColor(oklch.lightness, std::lerp(oklch.chroma, goal, amount), oklch.hue, oklch.alpha);
+}
+
+QColor OklchUtil::saturate(const QColor &color, qreal amount) {
+    return lerpChroma(color, 0.4, amount);  // 0.4 is effectively max OKLCH chroma (100% in CSS)
+}
+
+QColor OklchUtil::desaturate(const QColor &color, qreal amount) {
+    return lerpChroma(color, 0.0, amount);
+}
+
 QColor OklchUtil::hoverColor(const QColor &color) {
     return lighten(color, 0.08);
 }
@@ -236,4 +249,12 @@ QColor OklchUtil::activeColor(const QColor &color) {
 
 QColor OklchUtil::focusColor(const QColor &color) {
     return lighten(color, 0.16);
+}
+
+QColor OklchUtil::secondaryColor(const QColor &color) {
+    const Oklch oklch = oklchFromColor(color);
+    return oklchToColor(std::lerp(oklch.lightness, 0.0, 0.35),
+                        std::lerp(oklch.chroma, 0.0, 0.55),
+                        oklch.hue,
+                        oklch.alpha);
 }
