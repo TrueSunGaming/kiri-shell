@@ -48,6 +48,12 @@ Singleton {
                     property real accentLightness: 0.48
                 }
 
+                property JsonObject font: JsonObject {
+                    property string family: "SUSE"
+                    property int normalWeight: 500
+                    property int boldWeight: 700
+                }
+
                 property JsonObject glass: JsonObject {
                     property bool noiseEnabled: true
                     property real noiseIntensity: 0.35

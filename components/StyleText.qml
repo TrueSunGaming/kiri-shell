@@ -27,7 +27,7 @@ Text {
     // styleColor: Qt.alpha("black", 0.7)
 
     font {
-        family: Fonts.defaultFont.font.family
+        family: Config.data.style.font.family
         pixelSize: Sizing.fontSize
         italic: italic
 
@@ -37,7 +37,7 @@ Text {
         }
 
         variableAxes: {
-            "wght": weightOverride ? weightOverride : (bold ? Font.Bold : Font.Normal)
+            "wght": weightOverride ? weightOverride : (bold ? Config.data.style.font.boldWeight : Config.data.style.font.normalWeight)
         }
     }
 }
