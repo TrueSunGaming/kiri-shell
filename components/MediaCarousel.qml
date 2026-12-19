@@ -23,7 +23,6 @@ Carousel {
     fallbackText: "No active player"
     model: Media.playerModel
 
-    // clipped by 1 pixel on some screens due to qt rounding error
     delegate: MediaPlayer {
         required property MprisPlayer modelData
         player: modelData
@@ -33,6 +32,5 @@ Carousel {
         Layout.preferredHeight: root.height
         Layout.maximumHeight: root.height
         fixedSize: root.fixedSize
-        // Layout.fillHeight: true
     }
 }

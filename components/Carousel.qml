@@ -5,13 +5,13 @@ import qs.data
 Item {
     id: root
 
-    clip: true
-
     property var model
     property Component delegate
     property string fallbackText: ""
     property int currentIndex: 0
     property alias layout: rowLayout
+    // >=1 fixes clipping from rounding errors, should be <= both container margin and spacing b/w items
+    property real clipMargin: 1
 
     readonly property int itemCount: repeater.count
 
@@ -58,26 +58,33 @@ Item {
         Spring {}
     }
 
-    RowLayout {
-        id: rowLayout
+    Item {
+        anchors.fill: parent
+        anchors.margins: -root.clipMargin
+        clip: true
 
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.leftMargin: root.scrollOffset
+        RowLayout {
+            id: rowLayout
 
-        spacing: Sizing.sizeM
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.margins: root.clipMargin
+            anchors.leftMargin: root.scrollOffset + root.clipMargin
 
-        Repeater {
-            id: repeater
-            model: root.model
-            delegate: root.delegate
+            spacing: Sizing.sizeM
 
-            onItemAdded: (_, item) => {
-                root.repeaterUpdateChanged();
-                // scroll offset is negative
-                item.opacity = Qt.binding(() => 1 - Math.abs(scrollOffset + item.x) / item.width);
+            Repeater {
+                id: repeater
+                model: root.model
+                delegate: root.delegate
+
+                onItemAdded: (_, item) => {
+                    root.repeaterUpdateChanged();
+                    // scroll offset is negative
+                    item.opacity = Qt.binding(() => 1 - Math.abs(scrollOffset + item.x) / item.width);
+                }
+                onItemRemoved: root.repeaterUpdateChanged()
             }
-            onItemRemoved: root.repeaterUpdateChanged()
         }
     }
 
