@@ -89,7 +89,7 @@ StandardMenuBarPopup {
             return false;
         }
 
-        visible: hasLink
+        visible: !node.isReady || node.isSink || hasLink
 
         StyleText {
             Layout.preferredWidth: sinkData.width
