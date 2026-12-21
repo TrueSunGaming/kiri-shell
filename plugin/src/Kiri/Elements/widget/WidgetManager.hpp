@@ -13,18 +13,11 @@ class WidgetManager : public QObject, public LookupSingleton<WidgetManager, Widg
     QML_ELEMENT
     QML_SINGLETON
 
-public:
-    using LookupSingleton<WidgetManager, WidgetData>::create;
-    using LookupSingleton<WidgetManager, WidgetData>::instance;
-
-    Q_INVOKABLE WidgetData *getWidget(const QString &name) const;
-    Q_INVOKABLE void registerWidget(const QString &name, WidgetData *widget);
-    Q_INVOKABLE WidgetData *removeWidget(const QString &name);
+    LOOKUP_SINGLETON_DERIV(WidgetManager, WidgetData, widget, widgets, Widget);
 
 signals:
     void widgetsChanged();
 
 private:
-    friend class LookupSingleton<WidgetManager, WidgetData>;
     explicit WidgetManager(QObject *parent = nullptr);
 };

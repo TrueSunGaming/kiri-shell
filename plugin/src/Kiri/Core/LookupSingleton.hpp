@@ -80,3 +80,25 @@ protected:
     QHash<QString, Entry> m_items;
     static inline Derived *s_instance = nullptr;
 };
+
+#define LOOKUP_SINGLETON_DERIV(Derived, Item, itemName, itemNames, ItemName)    \
+public:                                                                         \
+    using LookupSingleton<Derived, Item>::create;                               \
+    using LookupSingleton<Derived, Item>::instance;                             \
+                                                                                \
+    Q_INVOKABLE Item *get##ItemName(const QString &name) const {                \
+        return lookupItem(name);                                                \
+    }                                                                           \
+                                                                                \
+    Q_INVOKABLE void register##ItemName(const QString &name, Item *itemName) {  \
+        if (registerItem(name, itemName, #itemName)) emit itemNames##Changed(); \
+    }                                                                           \
+                                                                                \
+    Q_INVOKABLE Item *remove##ItemName(const QString &name) {                   \
+        Item *itemName = removeItem(name);                                      \
+        if (itemName) emit itemNames##Changed();                                \
+        return itemName;                                                        \
+    }                                                                           \
+                                                                                \
+private:                                                                        \
+    friend class LookupSingleton<Derived, Item>;

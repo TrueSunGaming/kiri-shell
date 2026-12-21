@@ -20,17 +20,3 @@ ThemeManager::ThemeManager(QObject *parent) : QObject(parent) {
         return theme ? theme : m_themeFallback;
     });
 }
-
-ControlTheme *ThemeManager::getTheme(const QString &name) const {
-    return lookupItem(name);
-}
-
-void ThemeManager::registerTheme(const QString &name, ControlTheme *theme) {
-    if (registerItem(name, theme, "theme")) emit themesChanged();
-}
-
-ControlTheme *ThemeManager::removeTheme(const QString &name) {
-    ControlTheme *theme = removeItem(name);
-    if (theme) emit themesChanged();
-    return theme;
-}
