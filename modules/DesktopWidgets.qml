@@ -1,3 +1,4 @@
+import KiriPlugin.Controls
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -45,18 +46,15 @@ PanelWindow {
         opacity: root.animProgress
 
         WidgetGrid {
-            id: grid
             anchors.fill: parent
 
-            items: WidgetConfig.widgets.map(v => loaderGridItemComponent.createObject(null, {
-                    widgetID: v.widgetID,
-                    anchor: v.anchor,
-                    row: v.row,
-                    column: v.column,
-                    rowSpan: v.rowSpan,
-                    columnSpan: v.columnSpan,
-                    options: v.options
-                }))
+            layout: WidgetLayout {
+                id: widgetLayout
+
+                readonly property var widgetConfig: Config.data.desktop.widgets
+
+                onWidgetConfigChanged: loadFromConfig(widgetConfig)
+            }
         }
 
         TapHandler {

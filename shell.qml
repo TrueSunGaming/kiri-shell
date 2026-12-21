@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
+import qs.data
 import qs.modules
 import qs.components
 import qs.services
@@ -13,6 +14,10 @@ ShellRoot {
 
     property list<Scope> screens
     readonly property Scope focusedScreen: screens.find(screen => Hyprland.focusedMonitor == Hyprland.monitorFor(screen.modelData)) ?? null
+
+    Component.onCompleted: {
+        void LoadPlugin;
+    }
 
     Variants {
         model: Quickshell.screens

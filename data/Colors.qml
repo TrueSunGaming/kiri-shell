@@ -25,16 +25,6 @@ Singleton {
         glassBorderOpacity: Config.data.style.glass.borderOpacity
     }
 
-    ControlTheme {
-        name: "default"
-
-        palette: _palette
-        fontSize: 12
-        sizeRatio: 1.618
-
-        Component.onCompleted: makeCurrent()
-    }
-
     readonly property color text: OklchUtil.onColor(palette.glassBackground)
     readonly property color secondaryText: OklchUtil.secondaryOnColor(palette.glassBackground)
     readonly property color disabledText: OklchUtil.disabledOnColor(palette.glassBackground)

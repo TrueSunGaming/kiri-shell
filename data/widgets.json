@@ -1,12 +1,12 @@
 {
     "media": {
         "component": "MediaWidget",
-        "defaultWidth": 10,
-        "defaultHeight": 5
+        "defaultWidth": 12,
+        "defaultHeight": 6
     },
     "clock": {
         "component": "ClockWidget",
-        "defaultWidth": 14,
-        "defaultHeight": 4
+        "defaultWidth": 20,
+        "defaultHeight": 5
     }
 }
