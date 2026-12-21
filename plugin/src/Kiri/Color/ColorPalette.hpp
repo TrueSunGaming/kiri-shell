@@ -2,11 +2,11 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QColor>
 #include <QObject>
 #include <QPointer>
 
-#include "../qt_macros.hpp"
 #include "OklchColor.hpp"
 
 class ColorPalette : public QObject {

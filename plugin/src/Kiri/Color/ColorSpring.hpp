@@ -4,11 +4,10 @@
 #include <QtQuick/private/qquickanimation_p.h>
 #include <QtQuick/private/qquickspringanimation_p.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QColor>
 #include <QHash>
 #include <QQmlProperty>
-
-#include "../qt_macros.hpp"
 
 class ColorSpring : public QQuickAbstractAnimation {
     Q_OBJECT

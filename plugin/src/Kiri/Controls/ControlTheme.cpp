@@ -1,6 +1,7 @@
 #include "ControlTheme.hpp"
 
-#include "../Color/OklchUtil.hpp"
+#include <Kiri/Color/OklchUtil.hpp>
+
 #include "ThemeManager.hpp"
 
 #define COLOR_VARIANTS_DEF(name, Name)                                                        \

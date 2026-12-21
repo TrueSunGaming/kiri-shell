@@ -2,10 +2,9 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QColor>
 #include <QObject>
-
-#include "../qt_macros.hpp"
 
 class ColorState : public QObject {
     Q_OBJECT

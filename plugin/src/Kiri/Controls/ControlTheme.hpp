@@ -2,12 +2,11 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Color/ColorPalette.hpp>
+#include <Kiri/Core/qt_macros.hpp>
 #include <QColor>
 #include <QObject>
 #include <QString>
-
-#include "../Color/ColorPalette.hpp"
-#include "../qt_macros.hpp"
 
 #define RO_PROP(type, name) BINDABLE_PROP_RO(ControlTheme, type, TRIV, name)
 #define RW_PROP(type, name, Name) BINDABLE_PROP_RW(ControlTheme, type, TRIV, name, TRIV, set##Name)

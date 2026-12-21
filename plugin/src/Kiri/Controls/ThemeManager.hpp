@@ -2,11 +2,11 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/LookupSingleton.hpp>
+#include <Kiri/Core/qt_macros.hpp>
 #include <QObject>
 #include <QString>
 
-#include "../LookupSingleton.hpp"
-#include "../qt_macros.hpp"
 #include "ControlTheme.hpp"
 
 class ThemeManager : public QObject, public LookupSingleton<ThemeManager, ControlTheme> {

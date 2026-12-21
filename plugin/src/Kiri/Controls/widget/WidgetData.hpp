@@ -2,11 +2,10 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QObject>
 #include <QQmlComponent>
 #include <QString>
-
-#include "../../qt_macros.hpp"
 
 class WidgetData : public QObject {
     Q_OBJECT

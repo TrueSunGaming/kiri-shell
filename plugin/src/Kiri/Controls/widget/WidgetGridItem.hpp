@@ -2,9 +2,9 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QObject>
 
-#include "../../qt_macros.hpp"
 #include "WidgetData.hpp"
 
 enum class AxisAnchor {

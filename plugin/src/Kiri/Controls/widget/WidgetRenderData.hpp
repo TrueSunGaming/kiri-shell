@@ -3,9 +3,9 @@
 #include <qtmetamacros.h>
 #include <qtypes.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QObject>
 
-#include "../../qt_macros.hpp"
 #include "WidgetGridItem.hpp"
 
 class WidgetRenderData : public QObject {

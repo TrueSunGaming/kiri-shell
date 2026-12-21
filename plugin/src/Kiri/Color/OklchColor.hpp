@@ -2,10 +2,9 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/qt_macros.hpp>
 #include <QColor>
 #include <QObject>
-
-#include "../qt_macros.hpp"
 
 struct Oklch {
     qreal lightness;

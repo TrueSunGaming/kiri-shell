@@ -2,10 +2,10 @@
 
 #include <QtQml/qqmlregistration.h>
 
+#include <Kiri/Core/LookupSingleton.hpp>
 #include <QObject>
 #include <QString>
 
-#include "../../LookupSingleton.hpp"
 #include "WidgetData.hpp"
 
 class WidgetManager : public QObject, public LookupSingleton<WidgetManager, WidgetData> {
