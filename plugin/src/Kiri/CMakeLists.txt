@@ -10,3 +10,4 @@ target_include_directories(KiriQsPlugin PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/Core
 
 add_subdirectory(Color)
 add_subdirectory(Controls)
+add_subdirectory(Elements)

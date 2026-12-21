@@ -1,4 +1,4 @@
-import KiriPlugin.Controls
+import KiriPlugin.Elements
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
