@@ -66,7 +66,6 @@ Singleton {
             }
 
             property JsonObject desktop: JsonObject {
-                property string forceCenterWidgets: "off"
                 property var widgets: []
             }
 
