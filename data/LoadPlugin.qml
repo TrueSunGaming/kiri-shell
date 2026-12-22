@@ -4,6 +4,8 @@ import KiriPlugin.Controls
 import KiriPlugin.Elements
 import QtQuick
 import Quickshell
+import qs.modules.bar
+import qs.modules.popups
 
 Singleton {
     ControlTheme {
@@ -33,5 +35,42 @@ Singleton {
 
             Component.onCompleted: registerSelf()
         }
+    }
+
+    RegisterBarItem {
+        name: "audio"
+        component: AudioBarItem {}
+        popupComponent: VolumeControls {}
+    }
+
+    RegisterBarItem {
+        name: "battery"
+        component: BatteryBarItem {}
+    }
+
+    RegisterBarItem {
+        name: "clock"
+        component: ClockBarItem {}
+        popupComponent: ControlCenter {}
+    }
+
+    RegisterBarItem {
+        name: "date"
+        component: DateBarItem {}
+    }
+
+    RegisterBarItem {
+        name: "media"
+        component: MediaBarItem {}
+        popupComponent: MediaControls {}
+    }
+
+    RegisterBarItem {
+        name: "network"
+        component: NetworkBarItem {}
+    }
+
+    component RegisterBarItem: BarItemData {
+        Component.onCompleted: registerSelf()
     }
 }

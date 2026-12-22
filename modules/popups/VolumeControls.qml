@@ -12,6 +12,7 @@ import qs.services
 StandardMenuBarPopup {
     id: root
     property bool osdActive
+    openAnyway: osdActive
 
     Timer {
         id: changeTimeout
@@ -33,7 +34,7 @@ StandardMenuBarPopup {
     Connections {
         target: Audio
         function onVolumeChanged(): void {
-            if (root.menuBar.screen.name != Hyprland.focusedMonitor.name)
+            if (!root.menuBar || root.menuBar.screen.name != Hyprland.focusedMonitor.name)
                 return;
             root.osdActive = true;
             if (!anyHover)

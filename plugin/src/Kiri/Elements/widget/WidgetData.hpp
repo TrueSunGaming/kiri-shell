@@ -4,6 +4,7 @@
 
 #include <Kiri/Core/qt_macros.hpp>
 #include <QObject>
+#include <QPointer>
 #include <QQmlComponent>
 #include <QString>
 
@@ -12,12 +13,20 @@ class WidgetData : public QObject {
     QML_ELEMENT
 
     BINDABLE_PROP_RW(WidgetData, QString, TRIV, name, TRIV, setName);
-    BINDABLE_PROP_INIT_VAL_RW(WidgetData, QQmlComponent *, TRIV, component, TRIV, setComponent, nullptr);
+    Q_PROPERTY(QQmlComponent *component READ component WRITE setComponent NOTIFY componentChanged FINAL);
     BINDABLE_PROP_RW(WidgetData, qint16, TRIV, defaultWidth, TRIV, setDefaultWidth);
     BINDABLE_PROP_RW(WidgetData, qint16, TRIV, defaultHeight, TRIV, setDefaultHeight);
 
 public:
     explicit WidgetData(QObject *parent = nullptr);
 
+    QQmlComponent *component() const;
+    void setComponent(QQmlComponent *value);
     Q_INVOKABLE void registerSelf();
+
+Q_SIGNALS:
+    void componentChanged();
+
+private:
+    QPointer<QQmlComponent> m_component;
 };

@@ -1,6 +1,8 @@
 qt_add_qml_module(KiriQsPlugin
     URI KiriPlugin
     SOURCES
+        Core/ItemHelper.hpp
+        Core/ItemHelper.cpp
         Core/LookupSingleton.hpp
         Core/qt_macros.hpp
 )

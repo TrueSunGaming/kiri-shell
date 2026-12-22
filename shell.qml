@@ -29,7 +29,7 @@ ShellRoot {
 
             property LauncherV2 launcher: i_launcher
 
-            MenuBar {
+            MenuBarV2 {
                 currentScreen: screenScope.modelData
             }
 

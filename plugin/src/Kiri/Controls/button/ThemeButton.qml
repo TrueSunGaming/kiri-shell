@@ -10,6 +10,7 @@ Rectangle {
     property ControlTheme theme: ThemeManager.currentTheme
 
     property Item content
+    property bool focused: false
     property bool enabled: true
     property bool useEnabledOnColor: false
     property real margin: theme.sizeM
@@ -39,6 +40,7 @@ Rectangle {
 
         hover: hoverHandler.hovered
         active: tapHandler.pressed
+        focus: root.focused
     }
 
     color: colorState.currentColor
