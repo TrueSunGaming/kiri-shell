@@ -48,6 +48,9 @@ RowLayout {
             delegate: BarItem {
                 id: barItem
 
+                required property var modelData
+
+                itemData: modelData
                 theme: root.theme
                 menuBar: root.menuBar
                 contentComponent: innerRepeater.barItemData?.delegate ?? null

@@ -10,9 +10,16 @@ ThemeButton {
     required property PanelWindow menuBar
     property Component contentComponent
     property Component popupComponent
-    property var modelData
+    property var itemData
 
     property bool selected: false
+    property bool selectable: {
+        if (!baseContent.item)
+            return false;
+        if (!popupLoader.item)
+            return baseContent.item.selectable ?? false;
+        return !baseContent.item.hasOwnProperty("selectable") || baseContent.item.selectable;
+    }
 
     function deselect(): void {
         selected = false;
@@ -42,8 +49,15 @@ ThemeButton {
         Binding {
             target: baseContent.item
             property: "modelData"
-            value: root.modelData
+            value: root.itemData
             when: baseContent.item?.hasOwnProperty("modelData") ?? false
+        }
+
+        Binding {
+            target: baseContent.item
+            property: "showTooltip"
+            value: root.hovered && !popupLoader.item?.open
+            when: baseContent.item?.hasOwnProperty("showTooltip") ?? false
         }
     }
 
@@ -81,7 +95,7 @@ ThemeButton {
         Binding {
             target: popupLoader.item
             property: "modelData"
-            value: root.modelData
+            value: root.itemData
             when: popupLoader.item?.hasOwnProperty("modelData") ?? false
         }
     }
@@ -91,7 +105,7 @@ ThemeButton {
     leftMargin: theme.sizeXXS
     pill: true
     transparent: true
-    focused: selected || (popupLoader.item?.openAnyway ?? false)
+    focused: enabled && (selected || (popupLoader.item?.openAnyway ?? false))
 
-    onTapped: selected = !selected
+    onTapped: selected = selectable && !selected
 }
