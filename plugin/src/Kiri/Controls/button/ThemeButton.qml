@@ -21,6 +21,8 @@ Rectangle {
     property bool transparent: false
     property bool pill: false
 
+    readonly property bool hovered: hoverHandler.hovered
+
     radius: pill ? height / 2 : margin
 
     readonly property real _leftMargin: leftMargin >= 0 ? leftMargin : margin
