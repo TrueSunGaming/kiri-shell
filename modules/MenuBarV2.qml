@@ -25,6 +25,8 @@ PanelWindow {
         const groups = [leftGroup, centerGroup, rightGroup];
         return groups.some(g => g.someFocused);
     }
+    readonly property bool fullscreenActive: Hypr.getMonitor(currentScreen)?.activeWorkspace?.hasFullscreen ?? false
+    readonly property bool contentVisible: !fullscreenActive || someFocused
 
     anchors {
         top: true
@@ -34,11 +36,12 @@ PanelWindow {
     color: "transparent"
     surfaceFormat.opaque: false
     implicitHeight: Sizing.barSize
-    WlrLayershell.layer: someFocused ? WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell-xray"
 
     GlassRectangle {
         anchors.fill: parent
+        visible: root.contentVisible
         border.color: "transparent"
 
         Rectangle {
