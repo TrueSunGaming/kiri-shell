@@ -14,7 +14,7 @@ RowLayout {
     required property list<string> items
 
     property list<BarItem> renderedItems
-    readonly property bool someFocused: renderedItems.some(i => i.focused)
+    readonly property bool someFocused: renderedItems.some(i => i?.focused ?? false)
 
     property ControlTheme theme: ThemeManager.currentTheme
 

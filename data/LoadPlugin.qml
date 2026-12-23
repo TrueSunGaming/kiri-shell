@@ -80,8 +80,8 @@ Singleton {
         delegate: WrapperItem {
             id: trayItem
 
-            required property SystemTrayItem modelData
-            required property BarItem menuBarItem
+            property SystemTrayItem modelData
+            property BarItem menuBarItem
 
             Connections {
                 target: trayItem.menuBarItem
@@ -94,12 +94,12 @@ Singleton {
 
             IconImage {
                 id: trayIcon
-                source: trayItem.modelData.icon
+                source: trayItem.modelData?.icon ?? ""
                 implicitSize: Sizing.sizeL
 
                 QsMenuAnchor {
                     id: menuAnchor
-                    menu: trayItem.modelData.menu
+                    menu: trayItem.modelData?.menu ?? null
                     anchor.item: trayIcon
                     anchor.edges: Edges.Bottom | Edges.Left
                 }
