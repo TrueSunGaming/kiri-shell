@@ -1,9 +1,10 @@
-import QtQuick
-import Quickshell.Widgets
+import KiriPlugin.Elements
 import qs.components
 import qs.services
 
-WrapperItem {
+BaseBarItem {
+    tooltip: `${Audio.sinkName} (${Audio.volume}%)`
+
     MaterialIcon {
         iconName: Audio.icon
     }

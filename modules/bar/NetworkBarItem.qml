@@ -1,7 +1,9 @@
-import Quickshell.Widgets
 import qs.components
+import qs.services
 
-WrapperItem {
+BaseBarItem {
+    tooltip: Wifi.statusText
+
     MaterialIcon {
         iconName: "wifi"
     }

@@ -6,10 +6,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
-import qs.modules.bar
-import qs.modules.popups
 
 Singleton {
+    Component.onCompleted: {
+        void BarItems;
+    }
+
     ControlTheme {
         name: "default"
 
@@ -37,77 +39,5 @@ Singleton {
 
             Component.onCompleted: registerSelf()
         }
-    }
-
-    RegisterBarItem {
-        name: "audio"
-        delegate: AudioBarItem {}
-        popupDelegate: VolumeControls {}
-    }
-
-    RegisterBarItem {
-        name: "battery"
-        delegate: BatteryBarItem {}
-    }
-
-    RegisterBarItem {
-        name: "clock"
-        delegate: ClockBarItem {}
-        popupDelegate: ControlCenter {}
-    }
-
-    RegisterBarItem {
-        name: "date"
-        delegate: DateBarItem {}
-    }
-
-    RegisterBarItem {
-        name: "media"
-        delegate: MediaBarItem {}
-        popupDelegate: MediaControls {}
-    }
-
-    RegisterBarItem {
-        name: "network"
-        delegate: NetworkBarItem {}
-    }
-
-    RegisterBarItem {
-        name: "system-tray"
-
-        model: SystemTray.items
-
-        delegate: WrapperItem {
-            id: trayItem
-
-            property SystemTrayItem modelData
-            property BarItem menuBarItem
-
-            Connections {
-                target: trayItem.menuBarItem
-
-                function onTapped(): void {
-                    trayItem.modelData.activate();
-                    menuAnchor.open();
-                }
-            }
-
-            IconImage {
-                id: trayIcon
-                source: trayItem.modelData?.icon ?? ""
-                implicitSize: Sizing.sizeL
-
-                QsMenuAnchor {
-                    id: menuAnchor
-                    menu: trayItem.modelData?.menu ?? null
-                    anchor.item: trayIcon
-                    anchor.edges: Edges.Bottom | Edges.Left
-                }
-            }
-        }
-    }
-
-    component RegisterBarItem: BarItemData {
-        Component.onCompleted: registerSelf()
     }
 }

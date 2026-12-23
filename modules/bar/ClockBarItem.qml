@@ -1,13 +1,14 @@
 import KiriPlugin.Controls
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Widgets
 import qs.components
 import qs.services
 
-WrapperItem {
+BaseBarItem {
+    id: root
+
     RowLayout {
-        spacing: ThemeManager.currentTheme.sizeMicro
+        spacing: root.theme.sizeMicro
 
         StyleText {
             text: Clock.long12hr

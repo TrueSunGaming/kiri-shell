@@ -1,14 +1,16 @@
-import KiriPlugin.Controls
 import QtQuick.Layouts
-import Quickshell.Widgets
 import qs.components
 import qs.services
 
-WrapperItem {
+BaseBarItem {
+    id: root
+
     readonly property bool hidden: !Power.showBattery
 
+    tooltip: `${Power.percentage}% (${Power.charging ? "plugged in" : "on battery"})`
+
     RowLayout {
-        spacing: ThemeManager.currentTheme.sizeMicro
+        spacing: root.theme.sizeMicro
 
         MaterialIcon {
             iconName: Power.batteryIcon
