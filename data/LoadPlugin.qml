@@ -4,6 +4,8 @@ import KiriPlugin.Controls
 import KiriPlugin.Elements
 import QtQuick
 import Quickshell
+import Quickshell.Services.SystemTray
+import Quickshell.Widgets
 import qs.modules.bar
 import qs.modules.popups
 
@@ -39,35 +41,70 @@ Singleton {
 
     RegisterBarItem {
         name: "audio"
-        component: AudioBarItem {}
-        popupComponent: VolumeControls {}
+        delegate: AudioBarItem {}
+        popupDelegate: VolumeControls {}
     }
 
     RegisterBarItem {
         name: "battery"
-        component: BatteryBarItem {}
+        delegate: BatteryBarItem {}
     }
 
     RegisterBarItem {
         name: "clock"
-        component: ClockBarItem {}
-        popupComponent: ControlCenter {}
+        delegate: ClockBarItem {}
+        popupDelegate: ControlCenter {}
     }
 
     RegisterBarItem {
         name: "date"
-        component: DateBarItem {}
+        delegate: DateBarItem {}
     }
 
     RegisterBarItem {
         name: "media"
-        component: MediaBarItem {}
-        popupComponent: MediaControls {}
+        delegate: MediaBarItem {}
+        popupDelegate: MediaControls {}
     }
 
     RegisterBarItem {
         name: "network"
-        component: NetworkBarItem {}
+        delegate: NetworkBarItem {}
+    }
+
+    RegisterBarItem {
+        name: "system-tray"
+
+        model: SystemTray.items
+
+        delegate: WrapperItem {
+            id: trayItem
+
+            required property SystemTrayItem modelData
+            required property BarItem menuBarItem
+
+            Connections {
+                target: trayItem.menuBarItem
+
+                function onTapped(): void {
+                    trayItem.modelData.activate();
+                    menuAnchor.open();
+                }
+            }
+
+            IconImage {
+                id: trayIcon
+                source: trayItem.modelData.icon
+                implicitSize: Sizing.sizeL
+
+                QsMenuAnchor {
+                    id: menuAnchor
+                    menu: trayItem.modelData.menu
+                    anchor.item: trayIcon
+                    anchor.edges: Edges.Bottom | Edges.Left
+                }
+            }
+        }
     }
 
     component RegisterBarItem: BarItemData {

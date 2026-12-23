@@ -14,23 +14,24 @@ class BarItemData : public QObject {
     QML_ELEMENT
 
     BINDABLE_PROP_RW(BarItemData, QString, TRIV, name, TRIV, setName);
-    Q_PROPERTY(QQmlComponent *component READ component WRITE setComponent NOTIFY componentChanged FINAL);
-    Q_PROPERTY(QQmlComponent *popupComponent READ popupComponent WRITE setPopupComponent NOTIFY popupComponentChanged FINAL);
+    BINDABLE_PROP_RW(BarItemData, QVariant, TRIV, model, TRIV, setModel);
+    Q_PROPERTY(QQmlComponent *delegate READ delegate WRITE setDelegate NOTIFY delegateChanged FINAL);
+    Q_PROPERTY(QQmlComponent *popupDelegate READ popupDelegate WRITE setPopupDelegate NOTIFY popupDelegateChanged FINAL);
 
 public:
     explicit BarItemData(QObject *parent = nullptr);
 
-    QQmlComponent *component() const;
-    void setComponent(QQmlComponent *value);
-    QQmlComponent *popupComponent() const;
-    void setPopupComponent(QQmlComponent *value);
+    QQmlComponent *delegate() const;
+    void setDelegate(QQmlComponent *value);
+    QQmlComponent *popupDelegate() const;
+    void setPopupDelegate(QQmlComponent *value);
     Q_INVOKABLE void registerSelf();
 
 Q_SIGNALS:
-    void componentChanged();
-    void popupComponentChanged();
+    void delegateChanged();
+    void popupDelegateChanged();
 
 private:
-    QPointer<QQmlComponent> m_component;
-    QPointer<QQmlComponent> m_popupComponent;
+    QPointer<QQmlComponent> m_delegate;
+    QPointer<QQmlComponent> m_popupDelegate;
 };

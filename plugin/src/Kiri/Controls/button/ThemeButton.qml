@@ -37,6 +37,7 @@ Rectangle {
         baseColor: root.transparent ? "transparent" : root.theme.accentBg
         hoverColor: root.theme.accentBgHover
         activeColor: root.theme.accentBgActive
+        focusColor: root.theme.accentBgFocus
 
         hover: hoverHandler.hovered
         active: tapHandler.pressed

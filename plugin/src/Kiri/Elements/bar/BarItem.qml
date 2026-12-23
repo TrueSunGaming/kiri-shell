@@ -8,9 +8,9 @@ ThemeButton {
     id: root
 
     required property PanelWindow menuBar
-    property string itemName
-    property Item contentOverride: null
-    property BarItemData barItem: BarItemManager.getBarItem(itemName)
+    property Component contentComponent
+    property Component popupComponent
+    property var modelData
 
     property bool selected: false
 
@@ -18,25 +18,36 @@ ThemeButton {
         selected = false;
     }
 
-    Connections {
-        target: BarItemManager
+    content: Loader {
+        id: baseContent
 
-        function onBarItemsChanged() {
-            root.barItem = BarItemManager.getBarItem(root.itemName);
+        anchors.fill: parent
+
+        sourceComponent: root.contentComponent
+
+        Binding {
+            target: baseContent.item
+            property: "menuBar"
+            value: root.menuBar
+            when: baseContent.item?.hasOwnProperty("menuBar") ?? false
+        }
+
+        Binding {
+            target: baseContent.item
+            property: "menuBarItem"
+            value: root
+            when: baseContent.item?.hasOwnProperty("menuBarItem") ?? false
+        }
+
+        Binding {
+            target: baseContent.item
+            property: "modelData"
+            value: root.modelData
+            when: baseContent.item?.hasOwnProperty("modelData") ?? false
         }
     }
 
-    readonly property Loader baseContent: Loader {
-        anchors.fill: parent
-
-        sourceComponent: root.barItem?.component
-    }
-
-    content: contentOverride ?? baseContent
-
     visible: {
-        if (contentOverride)
-            return true;
         if (!baseContent.item)
             return false;
         return !baseContent.item.hidden;
@@ -44,7 +55,7 @@ ThemeButton {
 
     Loader {
         id: popupLoader
-        sourceComponent: root.barItem?.popupComponent
+        sourceComponent: root.popupComponent
 
         Binding {
             target: popupLoader.item
@@ -66,6 +77,13 @@ ThemeButton {
             value: root.focused
             when: popupLoader.item?.hasOwnProperty("open") ?? false
         }
+
+        Binding {
+            target: popupLoader.item
+            property: "modelData"
+            value: root.modelData
+            when: popupLoader.item?.hasOwnProperty("modelData") ?? false
+        }
     }
 
     topMargin: 0
@@ -74,4 +92,6 @@ ThemeButton {
     pill: true
     transparent: true
     focused: selected || (popupLoader.item?.openAnyway ?? false)
+
+    onTapped: selected = !selected
 }

@@ -4,50 +4,50 @@
 
 BarItemData::BarItemData(QObject *parent) : QObject(parent) {}
 
-QQmlComponent *BarItemData::component() const {
-    return m_component.data();
+QQmlComponent *BarItemData::delegate() const {
+    return m_delegate.data();
 }
 
-void BarItemData::setComponent(QQmlComponent *value) {
-    if (m_component == value)
+void BarItemData::setDelegate(QQmlComponent *value) {
+    if (m_delegate == value)
         return;
 
-    if (m_component && m_component->parent() == this)
-        m_component->deleteLater();
+    if (m_delegate && m_delegate->parent() == this)
+        m_delegate->deleteLater();
 
     if (value && value->parent() == nullptr) {
         value->setParent(this);
         connect(value, &QObject::destroyed, this, [this, value] {
-            if (m_component.isNull() || m_component == value)
-                emit componentChanged();
+            if (m_delegate.isNull() || m_delegate == value)
+                emit delegateChanged();
         });
     }
 
-    m_component = value;
-    emit componentChanged();
+    m_delegate = value;
+    emit delegateChanged();
 }
 
-QQmlComponent *BarItemData::popupComponent() const {
-    return m_popupComponent.data();
+QQmlComponent *BarItemData::popupDelegate() const {
+    return m_popupDelegate.data();
 }
 
-void BarItemData::setPopupComponent(QQmlComponent *value) {
-    if (m_popupComponent == value)
+void BarItemData::setPopupDelegate(QQmlComponent *value) {
+    if (m_popupDelegate == value)
         return;
 
-    if (m_popupComponent && m_popupComponent->parent() == this)
-        m_popupComponent->deleteLater();
+    if (m_popupDelegate && m_popupDelegate->parent() == this)
+        m_popupDelegate->deleteLater();
 
     if (value && value->parent() == nullptr) {
         value->setParent(this);
         connect(value, &QObject::destroyed, this, [this, value] {
-            if (m_popupComponent.isNull() || m_popupComponent == value)
-                emit popupComponentChanged();
+            if (m_popupDelegate.isNull() || m_popupDelegate == value)
+                emit popupDelegateChanged();
         });
     }
 
-    m_popupComponent = value;
-    emit popupComponentChanged();
+    m_popupDelegate = value;
+    emit popupDelegateChanged();
 }
 
 void BarItemData::registerSelf() {

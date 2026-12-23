@@ -17,10 +17,14 @@ PanelWindow {
     readonly property BarLayout layout: BarLayout {
         leftItems: []
         centerItems: []
-        rightItems: ["audio", "media", "network", "battery", "date", "clock"]
+        rightItems: ["system-tray", "audio", "media", "network", "battery", "date", "clock"]
     }
 
     property BarItem selectedItem: null
+    readonly property bool someFocused: {
+        const groups = [leftGroup, centerGroup, rightGroup];
+        return groups.some(g => g.someFocused);
+    }
 
     anchors {
         top: true
@@ -30,7 +34,7 @@ PanelWindow {
     color: "transparent"
     surfaceFormat.opaque: false
     implicitHeight: Sizing.barSize
-    WlrLayershell.layer: selectedItem ? WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.layer: someFocused ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.namespace: "quickshell-xray"
 
     GlassRectangle {
@@ -46,17 +50,20 @@ PanelWindow {
         }
 
         MenuBarGroup {
+            id: leftGroup
             anchors.left: parent.left
             anchors.leftMargin: theme.sizeMicro
             items: root.layout.leftItems
         }
 
         MenuBarGroup {
+            id: centerGroup
             anchors.horizontalCenter: parent.horizontalCenter
             items: root.layout.centerItems
         }
 
         MenuBarGroup {
+            id: rightGroup
             anchors.right: parent.right
             anchors.rightMargin: theme.sizeMicro
             items: root.layout.rightItems

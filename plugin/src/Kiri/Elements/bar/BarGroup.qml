@@ -1,4 +1,5 @@
 import KiriPlugin.Controls
+import KiriPlugin.Elements
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -10,38 +11,72 @@ RowLayout {
     signal deselect(item: var)
 
     required property PanelWindow menuBar
-    required property list<var> items
+    required property list<string> items
+
+    property list<BarItem> renderedItems
+    readonly property bool someFocused: renderedItems.some(i => i.focused)
 
     property ControlTheme theme: ThemeManager.currentTheme
+
+    property bool barItemDataUpdate: false
+
+    Connections {
+        target: BarItemManager
+
+        function onBarItemsChanged(): void {
+            root.barItemDataUpdate = !root.barItemDataUpdate;
+        }
+    }
 
     spacing: theme.sizeMicro
 
     Repeater {
         model: root.items
 
-        delegate: BarItem {
-            id: barItem
+        delegate: Repeater {
+            id: innerRepeater
 
-            required property var modelData
+            required property string modelData
 
-            theme: root.theme
-
-            itemName: typeof modelData == "string" ? modelData : ""
-            contentOverride: modelData instanceof Item ? modelData : null
-            menuBar: root.menuBar
-
-            Layout.fillHeight: true
-            Layout.topMargin: theme.sizeMicro
-            Layout.bottomMargin: Layout.topMargin
-
-            onSelectedChanged: {
-                if (selected)
-                    root.select(this);
-                else
-                    root.deselect(this);
+            property BarItemData barItemData: {
+                void root.barItemDataUpdate;
+                return BarItemManager.getBarItem(modelData);
             }
 
-            Component.onDestruction: root.deselect(this)
+            model: barItemData ? (barItemData.model ?? 1) : 0
+
+            delegate: BarItem {
+                id: barItem
+
+                theme: root.theme
+                menuBar: root.menuBar
+                contentComponent: innerRepeater.barItemData?.delegate ?? null
+                popupComponent: innerRepeater.barItemData?.popupDelegate ?? null
+
+                Layout.fillHeight: true
+                Layout.topMargin: theme.sizeMicro
+                Layout.bottomMargin: Layout.topMargin
+
+                onSelectedChanged: {
+                    if (selected)
+                        root.select(barItem);
+                    else
+                        root.deselect(barItem);
+                }
+
+                Component.onCompleted: {
+                    if (!root.renderedItems.includes(barItem))
+                        root.renderedItems.push(barItem);
+                }
+
+                Component.onDestruction: {
+                    root.deselect(barItem);
+
+                    const idx = root.renderedItems.indexOf(barItem);
+                    if (idx >= 0)
+                        root.renderedItems.splice(idx, 1);
+                }
+            }
         }
     }
 }
