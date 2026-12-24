@@ -34,6 +34,9 @@ class ControlTheme : public QObject {
     RW_PROP(ColorPalette *, palette, Palette);
 
     RW_REAL(fontSize, FontSize);
+    BINDABLE_PROP_RW(ControlTheme, QString, TRIV, fontFamily, TRIV, setFontFamily);
+    BINDABLE_PROP_RW(ControlTheme, int, TRIV, fontWeight, TRIV, setFontWeight);
+    BINDABLE_PROP_RW(ControlTheme, int, TRIV, fontBoldWeight, TRIV, setFontBoldWeight);
     BINDABLE_PROP_INIT_VAL_RW(ControlTheme, qreal, TRIV, sizeRatio, TRIV, setSizeRatio, 1.618);
 
     RO_REAL(sizeMicro);
