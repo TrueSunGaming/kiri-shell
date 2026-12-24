@@ -20,6 +20,7 @@ Rectangle {
     property real bottomMargin: -1
     property bool transparent: false
     property bool pill: false
+    property color behindColor: "transparent"
 
     readonly property bool hovered: hoverHandler.hovered
 
@@ -47,7 +48,7 @@ Rectangle {
     }
 
     color: colorState.currentColor
-    readonly property color onColor: (enabled || useEnabledOnColor) ? OklchUtil.onColor(color) : OklchUtil.disabledOnColor(color)
+    readonly property color onColor: (enabled || useEnabledOnColor) ? OklchUtil.onColor(color, behindColor) : OklchUtil.disabledOnColor(color, behindColor)
 
     Behavior on color {
         ColorSpring {}

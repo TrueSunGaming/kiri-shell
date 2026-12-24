@@ -100,9 +100,14 @@ qreal contrastBetween(const QColor &first, const QColor &second) {
 
 QColor compositedOver(const QColor &color, const QColor &backdrop) {
     const qreal alpha = color.alphaF();
-    return QColor::fromRgbF(color.redF() * alpha + backdrop.redF() * (1.0 - alpha),
-                            color.greenF() * alpha + backdrop.greenF() * (1.0 - alpha),
-                            color.blueF() * alpha + backdrop.blueF() * (1.0 - alpha));
+    const qreal backdropAlpha = backdrop.alphaF();
+    const qreal resultAlpha = alpha + backdropAlpha * (1.0 - alpha);
+    if (resultAlpha <= 0.0) return QColor(Qt::transparent);
+
+    return QColor::fromRgbF((color.redF() * alpha + backdrop.redF() * backdropAlpha * (1.0 - alpha)) / resultAlpha,
+                            (color.greenF() * alpha + backdrop.greenF() * backdropAlpha * (1.0 - alpha)) / resultAlpha,
+                            (color.blueF() * alpha + backdrop.blueF() * backdropAlpha * (1.0 - alpha)) / resultAlpha,
+                            resultAlpha);
 }
 
 qreal worstCaseContrast(const QColor &first, const QColor &second) {
@@ -201,12 +206,24 @@ QColor OklchUtil::onColor(const QColor &background) {
     return onColorFor(background);
 }
 
+QColor OklchUtil::onColor(const QColor &background, const QColor &behind) {
+    return onColorFor(compositedOver(background, behind));
+}
+
 QColor OklchUtil::secondaryOnColor(const QColor &background) {
     return emphasisColorFor(background, SecondaryOnEmphasis);
 }
 
+QColor OklchUtil::secondaryOnColor(const QColor &background, const QColor &behind) {
+    return emphasisColorFor(compositedOver(background, behind), SecondaryOnEmphasis);
+}
+
 QColor OklchUtil::disabledOnColor(const QColor &background) {
     return emphasisColorFor(background, DisabledOnEmphasis);
+}
+
+QColor OklchUtil::disabledOnColor(const QColor &background, const QColor &behind) {
+    return emphasisColorFor(compositedOver(background, behind), DisabledOnEmphasis);
 }
 
 qreal OklchUtil::contrastRatio(const QColor &first, const QColor &second) {

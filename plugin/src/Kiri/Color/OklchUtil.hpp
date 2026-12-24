@@ -21,8 +21,11 @@ public:
     Q_INVOKABLE static QVariantMap fromColor(const QColor &color);
 
     Q_INVOKABLE static QColor onColor(const QColor &background);
+    Q_INVOKABLE static QColor onColor(const QColor &background, const QColor &behind);
     Q_INVOKABLE static QColor secondaryOnColor(const QColor &background);
+    Q_INVOKABLE static QColor secondaryOnColor(const QColor &background, const QColor &behind);
     Q_INVOKABLE static QColor disabledOnColor(const QColor &background);
+    Q_INVOKABLE static QColor disabledOnColor(const QColor &background, const QColor &behind);
 
     Q_INVOKABLE static qreal contrastRatio(const QColor &first, const QColor &second);
 
