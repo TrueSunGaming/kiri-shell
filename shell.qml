@@ -71,6 +71,22 @@ ShellRoot {
         }
     }
 
+    Lockscreen {
+        id: lock
+    }
+
+    IpcHandler {
+        target: "lock"
+
+        function lock(): void {
+            lock.locked = true;
+        }
+
+        function getLocked(): bool {
+            return lock.locked;
+        }
+    }
+
     readonly property Component settingsMenuComponent: SettingsMenu {}
 
     Scope {

@@ -76,6 +76,10 @@ Singleton {
             property JsonObject launcher: JsonObject {
                 property var customScripts: ({})
             }
+
+            property JsonObject lockscreen: JsonObject {
+                property var widgets: []
+            }
         }
     }
 }

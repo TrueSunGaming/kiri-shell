@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
+import qs.services
 
 Singleton {
     Component.onCompleted: {
@@ -17,6 +18,9 @@ Singleton {
 
         palette: Colors.palette
         fontSize: 12
+        fontFamily: Config.data.style.font.family
+        fontWeight: Config.data.style.font.normalWeight
+        fontBoldWeight: Config.data.style.font.boldWeight
         sizeRatio: 1.618
 
         Component.onCompleted: makeCurrent()
