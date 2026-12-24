@@ -33,7 +33,7 @@ ColumnLayout {
         Layout.fillHeight: true
         spacing: Sizing.sizeXS
 
-        Item {
+        PlaceholderImage {
             // Layout.minimumHeight: Sizing.mediaImageSize
             Layout.fillHeight: true
             Layout.preferredWidth: height
@@ -43,56 +43,8 @@ ColumnLayout {
                 value: Sizing.mediaImageSize
             }
 
-            Image {
-                id: trackArt
-
-                anchors.fill: parent
-                visible: false
-
-                Image {
-                    anchors.fill: parent
-                    source: playerData.trackArtUrl
-                    fillMode: Image.PreserveAspectCrop
-                    mipmap: true
-                    smooth: false
-                }
-
-                Rectangle {
-                    id: artBackground
-
-                    anchors.fill: parent
-                    color: ThemeManager.currentTheme.accentBg
-                    z: -1
-
-                    MaterialIcon {
-                        anchors.centerIn: parent
-                        iconName: "music_note_2"
-                        implicitSize: Sizing.relative(artBackground.height, -1)
-                        text.color: OklchUtil.disabledOnColor(artBackground.color)
-                    }
-                }
-            }
-
-            Rectangle {
-                id: trackArtMask
-
-                anchors.fill: parent
-                layer.enabled: true
-                layer.smooth: true
-
-                radius: Sizing.sizeM
-                color: "white"
-                visible: false
-            }
-
-            MultiEffect {
-                anchors.fill: parent
-                source: trackArt
-                maskEnabled: true
-                maskSource: trackArtMask
-                maskThresholdMin: 0.5
-                maskSpreadAtMin: 1.0
-            }
+            image.source: playerData.trackArtUrl
+            iconName: "music_note_2"
         }
 
         ColumnLayout {
