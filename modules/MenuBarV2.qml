@@ -39,7 +39,13 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell-xray"
 
+    mask: Region {
+        item: root.contentVisible ? content : null
+    }
+
     GlassRectangle {
+        id: content
+
         anchors.fill: parent
         visible: root.contentVisible
         border.color: "transparent"
