@@ -101,6 +101,9 @@ WlSessionLock {
             anchors.fill: parent
             anchors.margins: surface.theme.sizeM
 
+            behindColor: surface.color
+            theme: surface.theme
+
             layout: WidgetLayout {
                 id: widgetLayout
 

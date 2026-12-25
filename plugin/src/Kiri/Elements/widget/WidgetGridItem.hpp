@@ -26,6 +26,7 @@ class WidgetGridItem : public QObject {
     BINDABLE_PROP_RW(WidgetGridItem, int, TRIV, offsetY, TRIV, setOffsetY);
     BINDABLE_PROP_INIT_VAL_RW(WidgetGridItem, int, TRIV, width, TRIV, setWidth, 1);
     BINDABLE_PROP_INIT_VAL_RW(WidgetGridItem, int, TRIV, height, TRIV, setHeight, 1);
+    BINDABLE_PROP_RW(WidgetGridItem, QVariant, TRIV, options, TRIV, setOptions);
 
 public:
     explicit WidgetGridItem(QObject *parent = nullptr);

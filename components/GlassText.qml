@@ -5,6 +5,9 @@ import qs.data
 StyleText {
     id: root
 
+    property bool border: true
+    property bool noise: true
+
     color: Colors.shield
     style: Text.Normal
     layer.enabled: true
@@ -15,6 +18,7 @@ StyleText {
         color: "transparent"
         style: Text.Outline
         styleColor: Colors.createGlassBorder(root.color)
+        visible: root.border
     }
 
     Text {
@@ -29,5 +33,6 @@ StyleText {
 
     NoiseShader {
         maskItem: maskText
+        visible: root.noise
     }
 }

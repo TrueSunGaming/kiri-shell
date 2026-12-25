@@ -58,6 +58,8 @@ WidgetGridItem *WidgetLayout::createItem(const QVariantMap &jsObject, QObject *p
     res->setWidth(jsObject.value("columnSpan", defaultWidth).toInt());
     res->setHeight(jsObject.value("rowSpan", defaultHeight).toInt());
 
+    res->setOptions(jsObject.value("options"));
+
     return res;
 }
 
