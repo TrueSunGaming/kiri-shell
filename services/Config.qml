@@ -66,6 +66,8 @@ Singleton {
             }
 
             property JsonObject desktop: JsonObject {
+                property string wallpaper: ""
+                property string wallpaperFolder: "~/Pictures"
                 property var widgets: []
             }
 

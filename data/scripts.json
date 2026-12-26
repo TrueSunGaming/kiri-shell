@@ -1,8 +1,4 @@
 {
-    "hello": {
-        "name": "Hello",
-        "description": "Says hi"
-    },
     "settings": {
         "name": "Settings",
         "command": "../ipc.sh settings open",
@@ -12,5 +8,10 @@
         "name": "Settings Folder",
         "command": "../ipc.sh settings open_folder",
         "description": "Opens the settings folder."
+    },
+    "wallpaper": {
+        "name": "Change Wallpaper",
+        "command": "../ipc.sh wallpaper open",
+        "description": "Opens the wallpaper switcher."
     }
 }

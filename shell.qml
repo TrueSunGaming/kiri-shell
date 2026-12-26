@@ -42,6 +42,10 @@ ShellRoot {
                 currentScreen: screenScope.modelData
             }
 
+            Wallpaper {
+                currentScreen: screenScope.modelData
+            }
+
             NotificationOSD {
                 currentScreen: screenScope.modelData
             }
@@ -108,6 +112,13 @@ ShellRoot {
 
         function reload(): void {
             Config.file.reload();
+        }
+    }
+
+    IpcHandler {
+        target: "wallpaper"
+
+        function open(): void {
         }
     }
 }
