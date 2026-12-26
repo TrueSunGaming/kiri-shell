@@ -42,15 +42,17 @@ PanelWindow {
 
     ScriptModel {
         id: alertModel
-        values: root.alerts
+        values: root.alerts.filter(v => v != null)
     }
 
     function addAlert(notification: Notification): void {
+        if (notification == null)
+            return;
         root.alerts = [...root.alerts, notification];
     }
 
     function removeAlert(id: int): void {
-        root.alerts = root.alerts.filter((v, i) => v.id != id);
+        root.alerts = root.alerts.filter((v, i) => v && v.id != id);
     }
 
     ColumnLayout {
