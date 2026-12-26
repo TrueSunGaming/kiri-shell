@@ -6,6 +6,7 @@ import Quickshell.Io
 import QtQuick
 import qs.data
 import qs.modules
+import qs.modules.apps
 import qs.components
 import qs.services
 
@@ -94,14 +95,14 @@ ShellRoot {
     readonly property Component settingsMenuComponent: SettingsMenu {}
 
     Scope {
-        id: settingsContainer
+        id: appContainer
     }
 
     IpcHandler {
         target: "settings"
 
         function open(): void {
-            root.settingsMenuComponent.createObject(settingsContainer, {
+            root.settingsMenuComponent.createObject(appContainer, {
                 screen: root.focusedScreen.modelData
             });
         }
