@@ -10,7 +10,7 @@ Item {
     id: root
 
     property WidgetGrid grid: null
-    readonly property ControlTheme theme: grid.theme ?? ThemeManager.currentTheme
+    readonly property ControlTheme theme: grid?.theme ?? ThemeManager.currentTheme
     property var options
 
     readonly property real spacing: options?.spacing ?? theme.sizeM
