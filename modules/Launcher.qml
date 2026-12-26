@@ -1,8 +1,7 @@
+import KiriPlugin.Color
+import KiriPlugin.Controls
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Effects
 import QtQuick.Layouts
-import QtQuick.Shapes
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
@@ -10,6 +9,7 @@ import Quickshell.Widgets
 import qs.components
 import qs.data
 import qs.services
+import qs.util
 import "../util/fuzzySearch.js" as Fuzzy
 
 PanelWindow {
@@ -21,15 +21,56 @@ PanelWindow {
     property bool open: false
     property real animProgress: open ? 1 : 0
     property int selectedIndex: 0
+    property var selectedItem: entries[selectedIndex]?.item ?? null
+    property var entries: []
+    property var items: []
 
-    onSelectedIndexChanged: appList.positionViewAtIndex(selectedIndex, ListView.Contain)
+    readonly property string searchMode: {
+        if (searchBox.text.trim().startsWith(">"))
+            return "script";
+        return "app";
+    }
+
+    readonly property string searchText: {
+        if (searchMode == "script")
+            return searchBox.text.slice(1).trim();
+        return searchBox.text.trim();
+    }
+
+    readonly property Component launcherItemComponent: LauncherItem {}
+
+    Timer {
+        id: rebuildTimer
+
+        interval: 0
+        onTriggered: {
+            root.refreshEntries();
+            root.rebuildList();
+        }
+    }
+
+    onSelectedIndexChanged: {
+        const item = root.items[root.selectedIndex];
+        if (!item)
+            return;
+        const top = item.y;
+        const bottom = item.y + item.height;
+        if (top < appList.contentY)
+            appList.contentY = top;
+        else if (bottom > appList.contentY + appList.height)
+            appList.contentY = bottom - appList.height;
+    }
 
     onOpenChanged: {
         if (open) {
             searchBox.text = "";
-            appList.positionViewAtBeginning();
+            appList.contentY = 0;
             searchBox.focus = true;
             selectedIndex = 0;
+            rebuildTimer.restart();
+        } else {
+            rebuildTimer.stop();
+            clearItems();
         }
     }
 
@@ -44,7 +85,49 @@ PanelWindow {
             command: entry.command,
             workingDirectory: Quickshell.env("HOME")
         });
+    }
+
+    function openSelected(): void {
+        if (selectedItem instanceof DesktopEntry)
+            openEntry(selectedItem);
+        if (selectedItem instanceof ScriptData)
+            selectedItem.run();
         root.open = false;
+    }
+
+    function refreshEntries(): void {
+        switch (root.searchMode) {
+        case "script":
+            root.entries = Fuzzy.fuzzySearch(Scripts.scripts.values, searchText, app => app.name);
+            break;
+        case "app":
+            root.entries = Fuzzy.fuzzySearch(DesktopEntries.applications.values, searchText, app => app.name);
+            break;
+        }
+    }
+
+    function clearItems(): void {
+        for (const item of root.items)
+            item.destroy();
+        root.items = [];
+    }
+
+    function rebuildList(): void {
+        if (!appColumn)
+            return;
+        clearItems();
+        for (let i = 0; i < root.entries.length; i++) {
+            const result = root.entries[i];
+            const item = root.launcherItemComponent.createObject(appColumn, {
+                index: i,
+                name: Fuzzy.toRichText(result, Colors.toHex(Colors.accent)),
+                description: result.item.comment,
+                icon: result.item.icon,
+                materialIcon: result.item instanceof ScriptData
+            });
+            if (item)
+                root.items.push(item);
+        }
     }
 
     anchors {
@@ -72,8 +155,6 @@ PanelWindow {
     GlassRectangle {
         id: launcher
 
-        visible: root.animProgress > 0
-
         implicitWidth: Sizing.relative(screen.width, -1.5)
         implicitHeight: implicitWidth * screen.height / screen.width
         anchors.horizontalCenter: parent.horizontalCenter
@@ -92,113 +173,148 @@ PanelWindow {
         }
 
         opacity: root.animProgress
-        radius: Sizing.sizeXXL
+        radius: Sizing.sizeM
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: Sizing.sizeXXL
-            spacing: Sizing.sizeM
+            anchors.margins: Sizing.sizeM
+
+            spacing: 0
 
             StyleTextField {
                 id: searchBox
-                Layout.fillWidth: true
-                font.pixelSize: Sizing.sizeXXL
-                error: appList.model.values.length == 0
 
-                onTextChanged: root.selectedIndex = 0
+                Layout.fillWidth: true
+                font.pixelSize: Sizing.sizeXL
+                error: root.entries.length == 0
+
+                onTextChanged: {
+                    root.selectedIndex = 0;
+                    if (root.open)
+                        rebuildTimer.restart();
+                }
 
                 Keys.onEscapePressed: root.open = false
                 Keys.onUpPressed: {
-                    if (appList.model.values.length == 0)
+                    if (root.entries.length == 0)
                         return;
                     if (root.selectedIndex > 0)
                         root.selectedIndex--;
                     else
-                        root.selectedIndex = appList.model.values.length - 1;
+                        root.selectedIndex = root.entries.length - 1;
                 }
                 Keys.onDownPressed: {
-                    if (appList.model.values.length == 0)
+                    if (root.entries.length == 0)
                         return;
-                    if (root.selectedIndex < appList.model.values.length - 1)
+                    if (root.selectedIndex < root.entries.length - 1)
                         root.selectedIndex++;
                     else
                         root.selectedIndex = 0;
                 }
-                Keys.onReturnPressed: root.openEntry(appList.model.values[root.selectedIndex].item)
+                Keys.onReturnPressed: root.openSelected()
             }
 
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 1
-                color: Colors.secondaryText
+                Layout.topMargin: Sizing.sizeMicro
+                Layout.bottomMargin: Sizing.sizeM
+                color: launcher.border.color
             }
 
-            ListView {
+            Flickable {
                 id: appList
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
+                contentWidth: width
+                contentHeight: appColumn.implicitHeight
 
-                spacing: Sizing.sizeXXS
+                ColumnLayout {
+                    id: appColumn
 
-                model: ScriptModel {
-                    values: {
-                        return Fuzzy.fuzzySearch(DesktopEntries.applications.values, searchBox.text, app => app.name);
-                    }
+                    width: parent.width
+                    spacing: Sizing.sizeXXS
+                }
+            }
+        }
+    }
 
-                    // FIXME: setting this makes the indices not update when search updates
-                    // objectProp: "text"
+    component LauncherItem: WrapperRectangle {
+        id: launcherItem
+
+        required property int index
+        required property string name
+        property string description
+        property url icon
+        property bool materialIcon: false
+        readonly property bool selected: root.selectedIndex == index
+
+        Layout.fillWidth: true
+
+        Behavior on color {
+            ColorSpring {}
+        }
+
+        readonly property ControlTheme theme: ThemeManager.currentTheme
+
+        margin: theme.sizeM
+        radius: theme.sizeM
+
+        color: selected ? theme.accentBg : Qt.alpha(theme.secondaryAccentBg, 0.5)
+
+        RowLayout {
+            // anchors.fill: parent
+
+            spacing: Sizing.sizeXXS
+
+            IconImage {
+                Layout.preferredWidth: implicitSize
+                Layout.fillHeight: false
+                Layout.alignment: Qt.AlignTop
+
+                readonly property string icon: Quickshell.iconPath(launcherItem.icon, true)
+
+                source: icon
+                implicitSize: Sizing.sizeXL
+                asynchronous: true
+                visible: !launcherItem.materialIcon
+            }
+
+            MaterialIcon {
+                Layout.preferredWidth: implicitSize
+                Layout.fillHeight: false
+                Layout.alignment: Qt.AlignTop
+
+                iconName: launcherItem.icon
+                implicitSize: Sizing.sizeXL
+                text.color: OklchUtil.onColor(launcherItem.color)
+                visible: launcherItem.materialIcon
+            }
+
+            ColumnLayout {
+                StyleText {
+                    Layout.fillWidth: true
+                    Layout.horizontalStretchFactor: 1
+                    Layout.preferredWidth: 0
+                    text: launcherItem.name
+                    font.pixelSize: Sizing.sizeL
+                    // bold: launcherItem.selected
+                    bold: true
+                    elide: Text.ElideRight
+                    color: OklchUtil.onColor(launcherItem.color)
                 }
 
-                delegate: ListItem {
-                    id: appDelegate
-
-                    required property var modelData
-                    required property int index
-
-                    implicitWidth: appList.width
-                    selectable: true
-                    selected: root.selectedIndex == index
-
-                    onTapped: root.openEntry(modelData.item)
-
-                    RowLayout {
-                        spacing: Sizing.sizeXXS
-
-                        IconImage {
-                            Layout.preferredWidth: implicitSize
-
-                            readonly property string icon: Quickshell.iconPath(appDelegate.modelData.item.icon, true)
-
-                            source: icon
-                            implicitSize: (appDelegate.height - appDelegate.margin * 2)
-                            asynchronous: true
-                            Layout.alignment: Qt.AlignVCenter
-                        }
-
-                        StyleText {
-                            Layout.fillWidth: true
-                            Layout.horizontalStretchFactor: 1
-                            Layout.preferredWidth: 0
-                            text: Fuzzy.toRichText(appDelegate.modelData, Colors.toHex(Colors.accent))
-                            font.pixelSize: Sizing.sizeL
-                            bold: appDelegate.selected
-                            elide: Text.ElideRight
-                        }
-
-                        StyleText {
-                            Layout.fillWidth: true
-                            Layout.horizontalStretchFactor: 1
-                            Layout.preferredWidth: 0
-                            text: appDelegate.modelData.item.comment
-                            font.pixelSize: Sizing.sizeM
-                            italic: true
-                            opacity: 0.5
-                            horizontalAlignment: Text.AlignRight
-                            elide: Text.ElideRight
-                        }
-                    }
+                StyleText {
+                    Layout.fillWidth: true
+                    Layout.horizontalStretchFactor: 1
+                    Layout.preferredWidth: 0
+                    text: launcherItem.description
+                    color: OklchUtil.secondaryOnColor(launcherItem.color)
+                    italic: true
+                    elide: Text.ElideRight
+                    visible: text != ""
                 }
             }
         }

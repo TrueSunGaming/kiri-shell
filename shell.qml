@@ -27,13 +27,13 @@ ShellRoot {
 
             required property ShellScreen modelData
 
-            property LauncherV2 launcher: i_launcher
+            property Launcher launcher: i_launcher
 
-            MenuBarV2 {
+            MenuBar {
                 currentScreen: screenScope.modelData
             }
 
-            LauncherV2 {
+            Launcher {
                 id: i_launcher
                 currentScreen: screenScope.modelData
             }
